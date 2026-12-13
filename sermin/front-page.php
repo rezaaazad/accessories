@@ -33,4 +33,5 @@ else:
         echo $products.'</section>';
     }
 endif; endforeach;
+if(sermin("blog_home")){echo "<h2>".esc_html(sermin("journal"))."</h2>"; sermin_journal(new WP_Query(["posts_per_page"=>3,"ignore_sticky_posts"=>true,"no_found_rows"=>true]),false);}
 get_footer();

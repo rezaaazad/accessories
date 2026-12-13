@@ -11,7 +11,7 @@
 <?php if (sermin('notice')): ?>
 <div class="s-bar"><?php if (sermin('notice_url')): ?><a href="<?php echo esc_url(sermin('notice_url')); ?>"><?php endif; echo esc_html(sermin('notice')); if (sermin('notice_url')) echo '</a>'; ?></div>
 <?php endif; ?>
-<header class="s-head <?php if(sermin('sticky')) echo 's-sticky'; ?>">
+<header class="s-head head-<?php echo esc_attr(sermin('header_mode')); ?> <?php if(sermin('sticky')) echo 's-sticky'; ?>">
 <div class="s-shell s-top">
 <button class="s-mobile" data-open="s-nav" aria-label="منو"><?php sermin_icon('menu'); ?></button>
 <?php sermin_search(); ?>
@@ -28,7 +28,7 @@
 <nav class="s-main" aria-label="منوی اصلی"><?php sermin_menu(); ?></nav>
 </header>
 <?php sermin_drawer('s-nav','منو'); sermin_search(); ?>
-<nav><?php sermin_menu(); ?></nav>
+<?php sermin_mobile_menu(); ?>
 <?php if(class_exists('WooCommerce')): ?>
 <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php echo esc_html(sermin('account')); ?></a>
 <?php if(sermin('wish')): ?><button data-open="s-saved"><?php echo esc_html(sermin('wishlist')); ?></button><?php endif; endif; ?>

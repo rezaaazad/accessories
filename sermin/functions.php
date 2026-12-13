@@ -2,6 +2,7 @@
 defined('ABSPATH') || exit;
 require_once __DIR__.'/inc/settings.php';
 require_once __DIR__.'/inc/store.php';
+require_once __DIR__.'/inc/experience.php';
 
 add_action('after_setup_theme', function(){
     foreach (['title-tag','post-thumbnails','woocommerce','wc-product-gallery-lightbox','wc-product-gallery-slider','wc-product-gallery-zoom','responsive-embeds','align-wide','automatic-feed-links'] as $support) add_theme_support($support);
@@ -13,10 +14,10 @@ add_action('wp_enqueue_scripts',function(){
     $version=wp_get_theme(get_template())->get('Version');
     wp_enqueue_style('sermin',get_template_directory_uri().'/style.css',[],$version);
     $css=':root{';
-    foreach (['wine','button','contrast','paper','ink','line','bar','footer_bg','hero_color'] as $key) {
+    foreach (['wine','button','contrast','paper','ink','line','bar','footer_bg','hero_color','header_bg','nav_bg'] as $key) {
         $css.='--s-'.$key.':'.sanitize_hex_color(sermin($key)).';';
     }
-    foreach (['width','size','radius','gap','cols','small','ratio','photo','focus'] as $key) {
+    foreach (['width','size','radius','gap','cols','small','blog_cols','ratio','photo','focus'] as $key) {
         $unit=in_array($key,['width','size','radius','gap'],true)?'px':($key==='focus'?'%':'');
         $css.='--s-'.$key.':'.preg_replace('~[^0-9./]~','',(string)sermin($key)).$unit.';';
     }
@@ -30,6 +31,9 @@ function sermin_icon($id){
         'bag'=>'M4 7h16l1 14H3L4 7zm4 1V6a4 4 0 0 1 8 0v2',
         'heart'=>'M12 21 3 12C-3 5 6-1 12 6c6-7 15-1 9 6Z',
         'user'=>'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-9 10a9 8 0 0 1 18 0Z',
+        'home'=>'M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9',
+        'grid'=>'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+        'shop'=>'M3 10v11h18V10M2 10l2-7h16l2 7q-2 4-5 0-3 4-5 0-3 4-5 0-3 4-5 0M9 21v-6h6v6',
         'menu'=>'M2 5h20M2 12h20M2 19h20',
         'find'=>'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 7 7',
     ];
@@ -61,7 +65,7 @@ function sermin_menu(){
     if (has_nav_menu('top')) wp_nav_menu(['theme_location'=>'top','container'=>false,'depth'=>2]);
     else {
         sermin_categories(true);
-        echo '<a href="'.esc_url(sermin_shop()).'">'.esc_html(sermin('latest_title')).'</a>';
+        echo '<a href="'.esc_url(sermin_shop()).'">'.esc_html(sermin('nav_shop')).'</a>'; sermin_links(['blog','about','contact']);
     }
 }
 function sermin_search(){
@@ -74,3 +78,4 @@ function sermin_search(){
 function sermin_drawer($id,$title){
     echo '<dialog class="s-drawer" id="'.esc_attr($id).'" aria-label="'.esc_attr($title).'"><div class="s-row"><strong>'.esc_html($title).'</strong><form method="dialog"><button aria-label="بستن">×</button></form></div>';
 }
+require_once __DIR__.'/inc/journal.php';

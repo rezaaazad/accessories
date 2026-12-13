@@ -2,12 +2,16 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p dist
-if command -v php >/dev/null; then
-  find sermin -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
-fi
-if command -v node >/dev/null; then node --check sermin/assets/shop.js; fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-zip -Xqr "$tmp/sermin.zip" sermin -x '*/.*' '*~'
-unzip -tq "$tmp/sermin.zip"
-mv "$tmp/sermin.zip" dist/sermin.zip
+for slug in sermin sermin-faraz; do
+  if command -v php >/dev/null; then
+    find "$slug" -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+  fi
+  if command -v node >/dev/null; then
+    find "$slug" -name '*.js' -print0 | xargs -0 -n1 node --check
+  fi
+  zip -Xqr "$tmp/$slug.zip" "$slug" -x '*/.*' '*~'
+  unzip -tq "$tmp/$slug.zip"
+  mv "$tmp/$slug.zip" dist/
+done
