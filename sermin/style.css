@@ -1,0 +1,200 @@
+/*
+Theme Name: Sermin Accessory
+Description: قالب فارسی فروشگاه اکسسوری، استیل و بدلیجات سرمین
+Version: 1.0.0
+Requires PHP: 7.4
+Requires at least: 6.5
+Text Domain: sermin
+License: GPL-2.0-or-later
+*/
+@font-face{font-family:Sermin;src:url(assets/font.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*,*:before,*:after{box-sizing:border-box}
+body.sermin{margin:0;background:var(--s-paper);color:var(--s-ink);direction:rtl;font:var(--s-size)/1.8 Sermin,Arial,sans-serif;overflow-wrap:anywhere}
+.sermin :is(input,select,button,textarea,dialog){font:inherit;color:inherit}
+.sermin :is(input:not([type=checkbox],[type=radio]),select,textarea){border:1px solid var(--s-line);background:var(--s-paper);padding:.48em .8em;border-radius:var(--s-radius);max-width:100%;min-width:0}
+.sermin :is(button,input[type=submit]){cursor:pointer}
+.sermin button{border:none;background:none;padding:0}
+.sermin a{text-decoration:none;color:var(--s-wine)}
+.sermin a:hover{opacity:.82}
+.sermin img{max-width:100%;height:auto;vertical-align:middle}
+.sermin :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sermin :is(h1,h2,h3,h4){line-height:1.55;color:var(--s-wine);font-weight:600;margin:.55em 0}
+.sermin h2{font-size:1.42em}
+.s-shell{max-width:var(--s-width);margin:auto;padding-inline:3%}
+main.s-shell{min-height:60vh}
+.s-skip{position:fixed;top:-150px;background:white;z-index:200}
+.s-skip:focus{top:50px}
+.s-bar{text-align:center;background:var(--s-bar);color:var(--s-contrast);font-size:.85em;padding:5px}
+.sermin .s-bar a{color:inherit}
+.s-head{background:var(--s-paper);color:var(--s-wine);border-bottom:1px solid var(--s-line);position:relative;z-index:30}
+.s-sticky{position:sticky;top:0}
+.admin-bar .s-sticky{top:32px}
+.s-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:10px}
+.s-brand{font:400 clamp(26px,3.55vw,52px)/1.16 Georgia,'Times New Roman',serif;color:var(--s-wine);letter-spacing:.31em;padding-left:.31em;direction:ltr}
+.s-brand img{max-height:70px;width:auto;max-width:200px}
+.s-tools,.s-row,.s-main,.s-head ul,.s-foot ul,.s-result a,.s-result{display:flex;align-items:center;gap:1em}
+.s-row,.s-result{justify-content:space-between}
+.s-tools{justify-self:end}
+.s-tools>*{display:grid;place-items:center;position:relative;min-width:36px;height:40px}
+.s-badge:not(:empty){position:absolute;top:-2px;right:-4px;background:var(--s-wine);color:var(--s-paper);font-size:11px;width:19px;border-radius:50%}
+.s-main,.s-main ul{justify-content:center;gap:clamp(20px,4vw,70px);flex-wrap:wrap}
+.s-main{padding:2px 0 11px}
+.sermin .menu,.sermin .sub-menu{list-style:none;padding:0;margin:0}
+.s-head li{position:relative}
+.s-main .sub-menu{display:none;position:absolute;top:100%;right:0;background:var(--s-paper);padding:16px;width:185px;box-shadow:0 6px 20px #34160114}
+.s-head li:is(:focus-within,:hover) .sub-menu{display:block}
+.s-search{width:min(230px,100%);display:flex;align-items:center;border:1px solid var(--s-line);border-radius:40px;position:relative;padding-inline:12px}
+.sermin .s-search input[type=search]{width:100%;padding:2px 0;background:none;border:none}
+.s-search button{display:flex;order:-1;padding-left:9px}
+.s-search svg{width:19px}
+.s-results{position:absolute;top:110%;right:0;background:var(--s-paper);width:min(320px,74vw);padding:12px;box-shadow:0 5px 25px #3212;z-index:35}
+.s-result{font-size:.92em;padding:.5em 0;border-bottom:1px solid var(--s-line)}
+.s-result img{width:54px}
+.sermin .s-drawer{margin:0 0 0 auto;border:0;width:min(410px,92vw);max-height:100dvh;height:100dvh;background:var(--s-paper);padding:22px}
+.s-drawer::backdrop{background:#20081266}
+body:has(dialog[open]){overflow:hidden}
+.s-drawer>.s-row{border-bottom:1px solid var(--s-line);margin-bottom:20px}
+.s-drawer .s-row button{font-size:2em}
+.s-drawer nav a,#s-nav>a{display:block;padding:9px 0}
+.s-drawer .mini_cart_item{padding-block:14px!important;border-bottom:1px solid var(--s-line)}
+.s-drawer .mini_cart_item img{width:65px;margin-left:12px}
+.s-mobile{display:none}
+.sermin .s-btn,.sermin.woocommerce a.button,.sermin .woocommerce a.button,.sermin.woocommerce button.button,.sermin .woocommerce button.button,.sermin .woocommerce input.button,.sermin .woocommerce #respond input#submit,.sermin .wc-block-components-button:not(.is-link),.sermin .widget_shopping_cart_content .button{background:var(--s-button);color:var(--s-contrast);font:inherit;line-height:1.55;display:inline-block;text-align:center;padding:.7em 1.65em;border-radius:var(--s-radius);border:none;transition:opacity .2s}
+.sermin :is(.button,.s-btn):hover{opacity:.86}
+.s-hero{position:relative;display:grid;align-items:center;aspect-ratio:var(--s-ratio);margin-inline:-3.19%;isolation:isolate;text-align:center}
+.s-hero picture,.s-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.s-hero>div{width:42%;padding:25px 10px;color:var(--s-hero_color)}
+.copy-center>div{justify-self:center}
+.copy-left>div{justify-self:end}
+.sermin .s-hero h1{font-size:clamp(32px,4.7vw,72px);color:inherit;font-weight:500;line-height:1.35;margin:0 0 .45em}
+.s-hero .s-btn{padding:.52em 2.8em;font-size:1.24em}
+.s-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-gap);margin:14px 0;text-align:center}
+.s-cats a{font-size:1.12em}
+.s-cats img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--s-radius);display:block;margin:auto auto 4px}
+.s-promo img{display:block;width:100%;margin:24px auto}
+.s-group{border-top:1px solid var(--s-line);margin:18px 0}
+.s-foot{margin-top:42px;padding:34px 0;background:var(--s-footer_bg)}
+.s-foot .s-row,.s-foot ul{flex-wrap:wrap}
+.s-foot .s-brand{font-size:1.6em}
+.s-foot small{display:block;margin-top:20px;border-top:1px solid var(--s-line);padding-top:12px}
+@media(min-width:761px){
+ .d-circle img{aspect-ratio:1;border-radius:50%;max-width:160px}
+ .d-square img{aspect-ratio:1}
+}
+/* Catalog */
+.sermin .woocommerce-breadcrumb{font-size:.86em;margin:16px 0}
+.sermin .woocommerce-products-header{grid-column:1/-1}
+.woocommerce-products-header h1{display:flex;align-items:center;justify-content:center;gap:25px;text-align:center}
+.woocommerce-products-header h1:before,.woocommerce-products-header h1:after{content:"";height:1px;background:var(--s-line);flex:1}
+.s-shop .s-cats{margin-block:20px}
+.s-catalog{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-gap);border-top:1px solid var(--s-line);padding-top:16px}
+.s-catalog.has-filters{grid-template-columns:23% minmax(0,1fr)}
+.s-catalog.filter-left.has-filters{grid-template-columns:minmax(0,1fr) 23%}
+.filter-left aside{order:2}
+.s-catalog aside{padding:0 1em;border-inline:1px solid var(--s-line)}
+#s-filter label,#s-filter fieldset{display:block;padding:1em 0;border:0;border-bottom:1px solid var(--s-line);margin:0 0 12px;min-width:0}
+#s-filter select{display:block;width:100%;margin-top:6px}
+#s-filter input[type=number]{width:49%;padding:6px}
+#s-filter .s-row{gap:2%}
+#s-filter .s-btn{padding:.5em .9em}
+.sermin .woocommerce-ordering{float:none;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 18px}
+.sermin .woocommerce-ordering select{font-size:.9em}
+.sermin ul.products,.sermin .woocommerce ul.products{display:grid;grid-template-columns:repeat(var(--s-cols),minmax(0,1fr));gap:var(--s-gap);clear:both;margin:0;padding:0}
+.sermin ul.products:before,.sermin ul.products:after,.sermin .woocommerce ul.products:before,.sermin .woocommerce ul.products:after{display:none}
+.sermin ul.products[class] li.product[class]{width:auto;margin:0;float:none;text-align:center;position:relative;list-style:none}
+.sermin ul.products li.product a img{width:100%;aspect-ratio:var(--s-photo);object-fit:cover;margin:0;border-radius:var(--s-radius)}
+.home.sermin ul.products li.product a img{aspect-ratio:16/9}
+.sermin ul.products li.product .woocommerce-loop-product__title{font-weight:500;color:var(--s-ink);font-size:1em;padding:0;margin:.4em 0 .08em}
+.sermin ul.products li.product .price,.sermin div.product p.price,.sermin div.product span.price{color:var(--s-wine);margin:0}
+.sermin ul.products li.product .price{font-size:.95em}
+.sermin .s-heart{color:var(--s-wine);display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px}
+li.product .s-heart{position:absolute;left:0;top:0;z-index:2}
+.s-heart svg{width:20px}
+.s-heart[aria-pressed=true] svg{fill:currentColor}
+.sermin.woocommerce span.onsale,.sermin .woocommerce span.onsale{background:var(--s-wine);color:var(--s-paper);min-height:0;min-width:0;border-radius:var(--s-radius);padding:4px 10px;line-height:1.5;inset:5px 5px auto auto!important;margin:0!important}
+.sermin .products .star-rating{margin:8px auto!important}
+/* Single product */
+.sermin.single-product #content div.product div.images{float:right;width:56%}
+.sermin.single-product #content div.product div.summary{float:left;width:40%;position:relative}
+.s-gallery-left.single-product #content div.product div.images{float:left}
+.s-gallery-left.single-product #content div.product div.summary{float:right}
+.sermin div.product div.images .flex-control-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sermin div.product div.images .flex-control-thumbs li{width:100%;float:none}
+.sermin .summary h1{font-size:clamp(1.35em,2.4vw,2.3em);padding-left:42px}
+.summary .s-heart{position:absolute;top:0;left:0}
+.sermin div.product .summary p.price{font-size:1.45em;padding:12px 0;border-bottom:1px solid var(--s-line)}
+.sermin div.product form.cart{margin:1em auto}
+.sermin .summary table.variations th,.sermin .summary table.variations td{text-align:right}
+.sermin div.product form.cart .button{float:none;width:calc(100% - 85px)}
+.sermin div.product form.cart div.quantity{float:right;margin:0 0 0 10px}
+.sermin .quantity input.qty{width:70px;padding:.56em .25em}
+.s-gift{display:block;margin:12px 0}
+.sermin .related,.sermin .upsells,.woocommerce-tabs{clear:both}
+.sermin div.product .woocommerce-tabs ul.tabs{display:flex;flex-wrap:wrap;padding:0;gap:1em;border-bottom:1px solid var(--s-line)}
+.sermin div.product .woocommerce-tabs ul.tabs li{border:none;background:transparent;margin:0;padding:0}
+.sermin div.product .woocommerce-tabs ul.tabs li.active{background:none;border-bottom:2px solid var(--s-wine)}
+.sermin div.product .woocommerce-tabs ul.tabs:before,.sermin div.product .woocommerce-tabs ul.tabs li:before,.sermin div.product .woocommerce-tabs ul.tabs li:after{display:none}
+.sermin .woocommerce-MyAccount-navigation ul{padding:0;list-style:none}
+.sermin .woocommerce-MyAccount-navigation li{padding:10px;border-bottom:1px solid var(--s-line)}
+.sermin .woocommerce-MyAccount-navigation .is-active{font-weight:bold}
+.sermin .woocommerce form .form-row{margin-bottom:10px}
+.sermin :is(.woocommerce-info,.woocommerce-message){border-color:var(--s-wine);background:var(--s-footer_bg);color:var(--s-ink)}
+.sermin input{accent-color:var(--s-wine)}
+@media(max-width:1000px){
+ .sermin ul.products,.sermin .woocommerce ul.products{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.sermin{font-size:calc(var(--s-size) * .9)}
+ .s-mobile{display:block}
+ .s-head .s-desktop,.s-top .s-search,.s-main{display:none}
+ .s-top{padding-block:5px}
+ .s-brand{font-size:clamp(21px,6.6vw,32px)}
+ .s-brand img{max-height:45px}
+ .s-head .s-mobile{justify-self:start;display:grid;place-items:center;width:36px;height:40px}
+ .s-hero{display:block;aspect-ratio:auto}
+ .s-hero picture{position:relative;display:block;aspect-ratio:1.06}
+ .s-hero img{object-position:var(--s-focus) 50%}
+ .s-hero picture:after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--s-paper))}
+ .s-hero>div{width:100%;padding:0 10px 6px;margin-top:-3%}
+ .sermin .s-hero h1{font-size:clamp(26px,8vw,40px)}
+ .s-hero .s-btn{font-size:1em}
+ .s-cats{gap:8px}
+ .s-cats a{font-size:.92em}
+ .m-circle img{border-radius:50%;aspect-ratio:1}
+ .m-square img{aspect-ratio:1}
+ .s-group{margin:12px 0}
+ .sermin ul.products,.sermin .woocommerce ul.products{grid-template-columns:repeat(var(--s-small),minmax(0,1fr));gap:14px 10px}
+ .sermin ul.products li.product .woocommerce-loop-product__title{font-size:.94em}
+ .home.sermin ul.products li.product a img{aspect-ratio:1.45}
+ .s-catalog:is(.has-filters,.filter-left.has-filters){display:block;position:relative}
+ .s-catalog aside{padding:0;border:0}
+ #s-toggle{width:43%;padding:8px}
+ #s-toggle[aria-expanded=false]+form{display:none}
+ #s-filter{padding:12px;background:var(--s-paper);position:absolute;top:64px;width:100%;z-index:12;box-shadow:0 12px 24px #29120c17;max-height:66vh;overflow:auto}
+ .has-filters .woocommerce-ordering{position:absolute;top:16px;left:0;width:54%}
+ .has-filters .woocommerce-ordering select{width:100%;height:40px}
+ .has-filters .woocommerce-ordering label{display:none}
+ .s-feed{margin-top:16px}
+ .sermin.single-product #content div.product :is(div.summary,div.images){float:none;width:100%;margin-bottom:12px}
+ .sermin .woocommerce-products-header h1{font-size:1.55em}
+ .sermin .summary h1{margin-top:0}
+ .sermin .woocommerce-breadcrumb{margin:8px 0}
+ .s-foot{padding-block:20px}
+}
+@media(min-width:761px){#s-toggle{display:none}}
+.s-spec{padding:.5em 0;border-bottom:1px solid var(--s-line)}
+.s-spec strong{display:inline-block;min-width:6em}
+.s-swatches{display:flex;flex-wrap:wrap;gap:12px;padding:10px 4px}
+.sermin .s-swatches button{min-width:34px;height:34px;border-radius:20px;box-shadow:inset 0 0 0 1px #0002;padding-inline:6px}
+.s-swatches button[aria-pressed=true]{outline:1px solid var(--s-wine);outline-offset:3px}
+.s-swatches button:disabled{opacity:.3;cursor:default}
+.sermin .woocommerce-product-gallery__wrapper{margin:0}
+.sermin .woocommerce-product-gallery__image img{border-radius:var(--s-radius)}
+.s-head .s-brand,.s-foot .s-brand{text-align:center}
+.s-tools a .s-badge{text-align:center}
+.sermin .s-drawer .widget_shopping_cart_content .buttons{display:flex;gap:8px;flex-wrap:wrap}
+.sermin .s-drawer .widget_shopping_cart_content .button{font-size:.92em;padding:.6em 1em}
+@media(min-width:761px) and (max-width:980px){
+ .sermin .s-catalog.has-filters{grid-template-columns:30% minmax(0,1fr)}
+ .sermin .s-catalog.filter-left.has-filters{grid-template-columns:minmax(0,1fr) 30%}
+}
