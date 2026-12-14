@@ -1,0 +1,7 @@
+.sermin :is(.wc_payment_methods,.wc-block-components-radio-control,.payment_box){direction:rtl;text-align:right;line-height:1.9;overflow-wrap:anywhere}
+.sermin #payment ul.payment_methods li{padding-block:10px;text-align:right;border-bottom:1px solid var(--s-line)}
+.sermin #payment ul.payment_methods li img,.sermin .wc-block-components-radio-control__label img,.sermin .wc-block-components-payment-method-icons img{float:none;max-width:90px;max-height:44px;width:auto;height:auto;object-fit:contain;vertical-align:middle;margin-inline:8px}
+.sermin .wc-block-components-radio-control__label-group{flex-wrap:wrap;gap:6px}
+.sermin #payment .payment_box{background:var(--s-paper);color:var(--s-ink);padding:12px}
+.sermin #payment .payment_box:before{display:none}
+.sermin .woocommerce-order-details table :is(td,th){text-align:right}

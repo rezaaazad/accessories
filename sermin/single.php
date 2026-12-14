@@ -7,5 +7,5 @@
 </article>
 <?php
 $q=new WP_Query(['category__in'=>wp_get_post_categories(get_the_ID()),'post__not_in'=>[get_the_ID()],'posts_per_page'=>3,'ignore_sticky_posts'=>true,'no_found_rows'=>true]);
-if($q->have_posts()){ echo '<h2>بیشتر بخوانید</h2>'; sermin_journal($q,false); }
+if($q->have_posts()){ echo '<h2>'.esc_html__('بیشتر بخوانید','sermin').'</h2>'; sermin_journal($q,false); }
 endwhile; get_footer();

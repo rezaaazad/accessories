@@ -14,7 +14,7 @@
   }
   async function products(params, target, signal) {
     target.hidden = false;
-    target.textContent = 'در حال دریافت…';
+    target.textContent = serminText.msg0;
     try {
       const url = new URL(api);
       for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
@@ -41,13 +41,13 @@
           const remove = document.createElement('button');
           remove.dataset.id=item.id;
           remove.className='s-heart';
-          remove.textContent='حذف';
+          remove.textContent=serminText.msg1;
           row.append(remove);
         }
         target.append(row);
       }
     } catch (e) {
-      if (e.name!=='AbortError') target.textContent='دریافت محصولات انجام نشد.';
+      if (e.name!=='AbortError') target.textContent=serminText.msg2;
     }
   }
   let refresh;
@@ -84,12 +84,10 @@
       if(!box.parentElement.contains(e.target)) box.hidden=true;
     });
   });
-  const toggle=document.querySelector('#s-toggle');
-  toggle?.addEventListener('click',()=>{
-    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
-  });
-  document.querySelector('#s-filter')?.addEventListener('submit',e=>{
-    for(const input of e.target.elements) if(input.name && !input.value) input.disabled=true;
+  document.addEventListener('sermin:updated',sync);
+  document.addEventListener('click',e=>{
+    const toggle=e.target.closest('#s-toggle');
+    if(toggle)toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
   });
   if(api) document.querySelectorAll('.s-search').forEach(form=>{
     let timer, controller;

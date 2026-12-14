@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 mkdir -p dist
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-for slug in sermin sermin-faraz; do
+for slug in sermin sermin-faraz sermin-iran sermin-feed; do
   if command -v php >/dev/null; then
     find "$slug" -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
   fi

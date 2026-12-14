@@ -1,8 +1,8 @@
 /*
 Theme Name: Sermin Accessory
 Description: قالب فارسی فروشگاه اکسسوری، استیل و بدلیجات سرمین
-Version: 1.1.0
-Requires PHP: 7.4
+Version: 2.0.0
+Requires PHP: 8.3
 Requires at least: 6.5
 Text Domain: sermin
 License: GPL-2.0-or-later
@@ -198,3 +198,23 @@ li.product .s-heart{position:absolute;left:0;top:0;z-index:2}
  .sermin .s-catalog.has-filters{grid-template-columns:30% minmax(0,1fr)}
  .sermin .s-catalog.filter-left.has-filters{grid-template-columns:minmax(0,1fr) 30%}
 }
+.sermin .s-quotes:not(:empty){display:grid;gap:4px;padding-block:6px;color:var(--s-wine);font-size:.84em}
+.s-single-plan:not(:empty),.s-payment{background:var(--s-footer_bg);padding:14px;border-inline-start:3px solid var(--s-wine);margin-block:14px}
+.s-table{overflow:auto}
+.s-table table{border-collapse:collapse;width:100%;margin-block:16px}
+.s-table :is(td,th){border:1px solid var(--s-line);padding:10px;text-align:right;min-width:100px}
+.s-table th{background:var(--s-footer_bg)}
+.s-table img{display:block;width:110px}
+.s-table button{display:block;text-decoration:underline}
+.sermin #s-diff{width:min(800px,96vw)}
+.sermin .s-compare{color:var(--s-wine);font-size:.84em;min-height:36px;padding:4px 10px}
+.s-compare:before{content:'＋ ';font-weight:bold}
+.s-compare[aria-pressed=true]:before{content:'✓ '}
+.s-floating,.sermin .s-compare-open{position:fixed;bottom:22px;z-index:42}
+.s-floating{left:12px;display:grid;gap:8px}
+.s-floating a,.sermin .s-compare-open{background:var(--s-button);color:var(--s-contrast);border-radius:24px;padding:10px 14px;text-align:center;font-size:.88em}
+.sermin .s-compare-open{right:12px}
+.sermin [hidden]{display:none!important}
+#content[aria-busy=true]{opacity:.64;cursor:progress}
+.s-catalog{scroll-margin-top:135px}
+@media(max-width:760px){.with-dock :is(.s-floating,.s-compare-open){bottom:calc(76px + env(safe-area-inset-bottom))}}

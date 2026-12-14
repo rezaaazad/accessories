@@ -7,27 +7,27 @@
 </head>
 <body <?php body_class('sermin'); ?>>
 <?php wp_body_open(); ?>
-<a class="s-skip" href="#content">رفتن به محتوا</a>
+<a class="s-skip" href="#content"><?php esc_html_e('رفتن به محتوا','sermin'); ?></a>
 <?php if (sermin('notice')): ?>
 <div class="s-bar"><?php if (sermin('notice_url')): ?><a href="<?php echo esc_url(sermin('notice_url')); ?>"><?php endif; echo esc_html(sermin('notice')); if (sermin('notice_url')) echo '</a>'; ?></div>
 <?php endif; ?>
 <header class="s-head head-<?php echo esc_attr(sermin('header_mode')); ?> <?php if(sermin('sticky')) echo 's-sticky'; ?>">
 <div class="s-shell s-top">
-<button class="s-mobile" data-open="s-nav" aria-label="منو"><?php sermin_icon('menu'); ?></button>
+<button class="s-mobile" data-open="s-nav" aria-label="<?php esc_attr_e('منو','sermin'); ?>"><?php sermin_icon('menu'); ?></button>
 <?php sermin_search(); ?>
 <a class="s-brand" href="<?php echo esc_url(home_url('/')); ?>">
 <?php if(sermin('logo')): ?><img src="<?php echo esc_url(sermin('logo')); ?>" alt="<?php echo esc_attr(sermin('brand')); ?>"><?php else: echo esc_html(sermin('brand')); endif; ?>
 </a>
 <div class="s-tools">
 <?php if(class_exists('WooCommerce')): ?>
-<a class="s-desktop" aria-label="حساب من" href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php sermin_icon('user'); ?></a>
+<a class="s-desktop" aria-label="<?php esc_attr_e('حساب من','sermin'); ?>" href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php sermin_icon('user'); ?></a>
 <?php if(sermin('wish')): ?><button class="s-desktop" aria-label="<?php echo esc_attr(sermin('wishlist')); ?>" data-open="s-saved"><?php sermin_icon('heart'); ?></button><?php endif; ?>
 <a href="<?php echo esc_url(wc_get_cart_url()); ?>" data-open="s-cart" aria-label="<?php echo esc_attr(sermin('cart')); ?>"><?php sermin_icon('bag'); echo sermin_badge(); ?></a>
 <?php endif; ?>
 </div></div>
-<nav class="s-main" aria-label="منوی اصلی"><?php sermin_menu(); ?></nav>
+<nav class="s-main" aria-label="<?php esc_attr_e('منوی اصلی','sermin'); ?>"><?php sermin_menu(); ?></nav>
 </header>
-<?php sermin_drawer('s-nav','منو'); sermin_search(); ?>
+<?php sermin_drawer('s-nav',__('منو','sermin')); sermin_search(); ?>
 <?php sermin_mobile_menu(); ?>
 <?php if(class_exists('WooCommerce')): ?>
 <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php echo esc_html(sermin('account')); ?></a>

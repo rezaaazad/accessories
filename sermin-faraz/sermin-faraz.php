@@ -2,7 +2,8 @@
 /**
  * Plugin Name: سرمین • پیامک فراز
  * Description: ورود و عضویت مشتریان و اعلان وضعیت سفارش با پترن‌های فراز اس‌ام‌اس
- * Version: 1.0.0
+ * Version: 2.0.0
+ * Text Domain: sermin
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  */
@@ -38,12 +39,14 @@ function send($to,$pattern,$vars){
     return ($body['status']??null)==='success';
 }
 add_action('admin_menu',function(){
-    add_options_page('فراز سرمین','فراز سرمین','manage_options','sermin-faraz',__NAMESPACE__.'\\settings');
+    add_options_page(__('فراز سرمین','sermin'),__('فراز سرمین','sermin'),'manage_options','sermin-faraz',__NAMESPACE__.'\\settings');
 });
 function fields(){
-    $items=['key'=>'کلید API','line'=>'خط خدماتی','otp'=>'شناسه الگوی ورود','var'=>'نام متغیر کد ورود','manager'=>'شماره مدیر','admin_pattern'=>'الگوی مدیر برای سفارش در حال انجام'];
+    $items=['key'=>__('کلید API','sermin'),'line'=>__('خط خدماتی','sermin'),'otp'=>__('شناسه الگوی ورود','sermin'),'var'=>__('نام متغیر کد ورود','sermin'),'manager'=>__('شماره مدیر','sermin'),'admin_pattern'=>__('الگوی مدیر برای سفارش در حال انجام','sermin')];
+    $items['track']=__('الگوی رهگیری • order و tracking','sermin');
     if(function_exists('wc_get_order_statuses')) foreach(wc_get_order_statuses() as $id=>$title){
-        $items[$id]='الگوی مشتری • '.$title;
+        $items[$id]=__('الگوی مشتری • ','sermin').$title;
+        if($id!=='wc-processing') $items['admin_'.$id]=__('الگوی مدیر • ','sermin').$title;
     }
     return $items;
 }
@@ -62,20 +65,20 @@ function settings(){
         $new['line']=digits($new['line']);
         $new['signup']=isset($_POST['signup']);
         update_option('sermin_faraz',$new,false);
-        echo '<div class="notice notice-success"><p>تنظیمات ذخیره شد.</p></div>';
+        echo '<div class="notice notice-success"><p>'.esc_html__('تنظیمات ذخیره شد.','sermin').'</p></div>';
     }
-    echo '<div class="wrap"><h1>فراز اس‌ام‌اس سرمین</h1><p>کلید و خط خدماتی را وارد کنید. برای غیرفعال کردن هر رویداد، شناسه آن را خالی بگذارید.</p>
-    <p>الگوی ورود فقط متغیر کد دارد. برای الگوهای سفارش فقط متغیر order با مقدار شماره سفارش تعریف کنید. متن هر وضعیت را در پنل فراز بنویسید.</p>
-    <p>وضعیت کلید: '.(cfg('key')?'ثبت شده':'ثبت نشده').'</p><form method="post">';
+    echo '<div class="wrap"><h1>'.esc_html__('فراز اس‌ام‌اس سرمین','sermin').'</h1><p>'.esc_html__('کلید و خط خدماتی را وارد کنید. برای غیرفعال کردن هر رویداد، شناسه آن را خالی بگذارید.','sermin').'</p>
+    <p>'.esc_html__('الگوی ورود فقط متغیر کد دارد. برای الگوهای سفارش فقط متغیر order با مقدار شماره سفارش تعریف کنید. متن هر وضعیت را در پنل فراز بنویسید.','sermin').'</p>
+    <p>'.esc_html__('وضعیت کلید','sermin').' '.(cfg('key')?__('ثبت شده','sermin'):__('ثبت نشده','sermin')).'</p><form method="post">';
     wp_nonce_field('sf_save');
     echo '<table class="form-table">';
     foreach(fields() as $k=>$label){
         if($k==='key' && defined('SERMIN_FARAZ_KEY')) continue;
         printf('<tr><th><label for="sf-%1$s">%2$s</label></th><td><input class="regular-text" dir="ltr" id="sf-%1$s" name="%1$s" type="%3$s" autocomplete="off" value="%4$s"></td></tr>',esc_attr($k),esc_html($label),$k==='key'?'password':'text',$k==='key'?'':esc_attr(cfg($k)));
     }
-    echo '</table><label><input type="checkbox" name="signup" '.checked(cfg('signup'),true,false).'> ساخت حساب مشتری پس از تأیید شماره جدید</label>';
-    if(!defined('SERMIN_FARAZ_KEY')) echo '<p><label><input type="checkbox" name="clear_key"> پاک کردن کلید ذخیره‌شده</label></p>';
-    submit_button('ذخیره تنظیمات','primary','sf_save');
+    echo '</table><label><input type="checkbox" name="signup" '.checked(cfg('signup'),true,false).'>'.esc_html__(' ساخت حساب مشتری پس از تأیید شماره جدید','sermin').'</label>';
+    if(!defined('SERMIN_FARAZ_KEY')) echo '<p><label><input type="checkbox" name="clear_key">'.esc_html__(' پاک کردن کلید ذخیره‌شده','sermin').'</label></p>';
+    submit_button(__('ذخیره تنظیمات','sermin'),'primary','sf_save');
     echo '</form></div>';
 }
 require_once __DIR__.'/login.php';

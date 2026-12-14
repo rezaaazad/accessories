@@ -6,7 +6,7 @@ require_once __DIR__.'/inc/experience.php';
 
 add_action('after_setup_theme', function(){
     foreach (['title-tag','post-thumbnails','woocommerce','wc-product-gallery-lightbox','wc-product-gallery-slider','wc-product-gallery-zoom','responsive-embeds','align-wide','automatic-feed-links'] as $support) add_theme_support($support);
-    register_nav_menus(['top'=>'منوی اصلی سرمین','bottom'=>'پایین صفحه']);
+    register_nav_menus(['top'=>__('منوی اصلی سرمین','sermin'),'bottom'=>__('پایین صفحه','sermin')]);
 });
 function sermin_asset($file) {return get_template_directory_uri().'/assets/'.$file;}
 function sermin_shop() {return function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/');}
@@ -23,8 +23,21 @@ add_action('wp_enqueue_scripts',function(){
     }
     wp_add_inline_style('sermin',$css.'}');
     wp_enqueue_script('sermin',sermin_asset('shop.js'),[],$version,true);
+    wp_localize_script('sermin','serminText',[
+        'msg0'=>__('در حال دریافت…','sermin'),
+        'msg1'=>__('حذف','sermin'),
+        'msg2'=>__('دریافت محصولات انجام نشد.','sermin'),
+        'msg3'=>__('کالا','sermin'),
+        'msg4'=>__('قیمت','sermin'),
+        'msg5'=>__('موجودی','sermin'),
+        'msg6'=>__('موجود','sermin'),
+        'msg7'=>__('ناموجود','sermin'),
+        'msg8'=>__('پاک کردن فهرست','sermin'),
+        'msg9'=>__('دریافت اطلاعات انجام نشد.','sermin'),
+        'msg10'=>__('زیرمنوی ','sermin'),
+    ]);
     wp_localize_script('sermin','serminConfig',['empty'=>sermin('empty_wish'),'notFound'=>sermin('not_found'),'api'=>class_exists('WooCommerce')?esc_url_raw(rest_url('wc/store/v1/products')):'']);
-    if (class_exists('WooCommerce')) wp_enqueue_script('wc-cart-fragments');
+    if (class_exists('WooCommerce') && !is_checkout()) wp_enqueue_script('wc-cart-fragments');
 },99);
 function sermin_icon($id){
     $paths=[
@@ -69,13 +82,15 @@ function sermin_menu(){
     }
 }
 function sermin_search(){
-    echo '<form class="s-search" role="search" action="'.esc_url(home_url('/')).'"><input name="s" type="search" autocomplete="off" aria-label="جستجو" placeholder="'.esc_attr(sermin('search')).'">';
+    echo '<form class="s-search" role="search" action="'.esc_url(home_url('/')).'"><input name="s" type="search" autocomplete="off" aria-label="'.esc_attr__('جستجو','sermin').'" placeholder="'.esc_attr(sermin('search')).'">';
     if (class_exists('WooCommerce')) echo '<input type="hidden" name="post_type" value="product">';
-    echo '<button aria-label="جستجو">';
+    echo '<button aria-label="'.esc_attr__('جستجو','sermin').'">';
     sermin_icon('find');
     echo '</button><div class="s-results" aria-live="polite" hidden></div></form>';
 }
 function sermin_drawer($id,$title){
-    echo '<dialog class="s-drawer" id="'.esc_attr($id).'" aria-label="'.esc_attr($title).'"><div class="s-row"><strong>'.esc_html($title).'</strong><form method="dialog"><button aria-label="بستن">×</button></form></div>';
+    echo '<dialog class="s-drawer" id="'.esc_attr($id).'" aria-label="'.esc_attr($title).'"><div class="s-row"><strong>'.esc_html($title).'</strong><form method="dialog"><button aria-label="'.esc_attr__('بستن','sermin').'">×</button></form></div>';
 }
 require_once __DIR__.'/inc/journal.php';
+require_once __DIR__.'/inc/retail.php';
+require_once __DIR__.'/inc/integration.php';

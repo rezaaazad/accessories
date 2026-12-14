@@ -12,7 +12,7 @@ add_filter('woocommerce_add_to_cart_fragments',function($f){
 function sermin_heart(){
     global $product;
     if (!sermin('wish') || !$product) return;
-    echo '<button type="button" class="s-heart" data-id="'.absint($product->get_id()).'" aria-label="علاقه‌مندی" aria-pressed="false">';
+    echo '<button type="button" class="s-heart" data-id="'.absint($product->get_id()).'" aria-label="'.esc_attr__('علاقه‌مندی','sermin').'" aria-pressed="false">';
     sermin_icon('heart');
     echo '</button>';
 }
@@ -50,15 +50,21 @@ add_filter('woocommerce_product_tabs',function($tabs){
     return $tabs;
 });
 add_action('woocommerce_product_options_general_product_data',function(){
-    woocommerce_wp_textarea_input(['id'=>'_sermin_care','label'=>'نحوه نگهداری','description'=>'برای استفاده از متن عمومی سرمین خالی بگذارید.']);
+    woocommerce_wp_textarea_input(['id'=>'_sermin_care','label'=>__('نحوه نگهداری','sermin'),'description'=>__('برای استفاده از متن عمومی سرمین خالی بگذارید.','sermin')]);
 });
 add_action('woocommerce_admin_process_product_object',function($p){
-    if(isset($_POST['_sermin_care'])) $p->update_meta_data('_sermin_care',sanitize_textarea_field(wp_unslash($_POST['_sermin_care'])));
+    if(current_user_can('edit_post',$p->get_id()) && isset($_POST['_sermin_care'])) $p->update_meta_data('_sermin_care',sanitize_textarea_field(wp_unslash($_POST['_sermin_care'])));
 });
 function sermin_param($name){
     return isset($_GET[$name]) && is_string($_GET[$name]) ? sanitize_text_field(wp_unslash($_GET[$name])) : '';
 }
 add_action('woocommerce_product_query',function($query){
+    $category=absint(sermin_param('scat'));
+    if($category){
+        $groups=$query->get('tax_query') ?: [];
+        $groups[]=['taxonomy'=>'product_cat','field'=>'term_id','terms'=>[$category]];
+        $query->set('tax_query',$groups);
+    }
     if (sermin_param('available')!=='1') return;
     $tax=$query->get('tax_query') ?: [];
     $tax[]=['taxonomy'=>'product_visibility','field'=>'name','terms'=>['outofstock'],'operator'=>'NOT IN'];
@@ -81,10 +87,12 @@ function sermin_catalog(){
         foreach (['orderby','s','post_type'] as $name) {
             if(sermin_param($name)!=='') echo '<input type="hidden" name="'.$name.'" value="'.esc_attr(sermin_param($name)).'">';
         } ?>
+        <label><?php esc_html_e('دسته‌بندی','sermin');
+        wp_dropdown_categories(['taxonomy'=>'product_cat','name'=>'scat','selected'=>absint(sermin_param('scat')),'hierarchical'=>true,'hide_empty'=>true,'show_option_all'=>__('همه','sermin')]); ?></label>
         <fieldset><legend><?php echo esc_html(sermin('range')); ?> (<?php echo esc_html(get_woocommerce_currency_symbol()); ?>)</legend>
         <div class="s-row">
-        <?php foreach(['min_price'=>'از','max_price'=>'تا'] as $k=>$label): ?>
-        <input type="number" step="any" min="0" name="<?php echo $k; ?>" aria-label="<?php echo $label; ?>" placeholder="<?php echo $label; ?>" value="<?php echo esc_attr(sermin_param($k)); ?>">
+        <?php foreach(['min_price'=>__('از','sermin'),'max_price'=>__('تا','sermin')] as $k=>$label): ?>
+        <input type="number" step="any" min="0" name="<?php echo $k; ?>" aria-label="<?php echo esc_attr($label); ?>" placeholder="<?php echo esc_attr($label); ?>" value="<?php echo esc_attr(sermin_param($k)); ?>">
         <?php endforeach; ?>
         </div></fieldset>
         <?php foreach (wc_get_attribute_taxonomies() as $a):
@@ -93,7 +101,7 @@ function sermin_catalog(){
             if (!$terms || is_wp_error($terms)) continue;
             $key='filter_'.$slug; ?>
             <label><?php echo esc_html($a->attribute_label); ?>
-            <select name="<?php echo esc_attr($key); ?>"><option value="">همه</option>
+            <select name="<?php echo esc_attr($key); ?>"><option value=""><?php esc_html_e('همه','sermin'); ?></option>
             <?php foreach ($terms as $t) printf('<option value="%s" %s>%s</option>',esc_attr(urldecode($t->slug)),selected(sermin_param($key),urldecode($t->slug),false),esc_html($t->name)); ?>
             </select></label>
         <?php endforeach; ?>
@@ -111,11 +119,11 @@ add_filter('woocommerce_add_cart_item_data',function($data){
     return $data;
 });
 add_filter('woocommerce_get_item_data',function($rows,$item){
-    if(!empty($item['sermin_wrap'])) $rows[]=['key'=>sermin('gift_label'),'value'=>'بله'];
+    if(!empty($item['sermin_wrap'])) $rows[]=['key'=>sermin('gift_label'),'value'=>__('بله','sermin')];
     return $rows;
 },10,2);
 add_action('woocommerce_checkout_create_order_line_item',function($line,$key,$data){
-    if(!empty($data['sermin_wrap'])) $line->add_meta_data(sermin('gift_label'),'بله',true);
+    if(!empty($data['sermin_wrap'])) $line->add_meta_data(sermin('gift_label'),__('بله','sermin'),true);
 },10,3);
 
 // Swatches are a view of WooCommerce's native select, which owns availability.
@@ -124,9 +132,9 @@ add_action('pa_color_edit_form_fields','sermin_color_picker');
 function sermin_color_picker($term){
     $edit=$term instanceof WP_Term;
     $value=$edit?get_term_meta($term->term_id,'_sermin_hex',true):'';
-    echo $edit?'<tr class="form-field"><th>رنگ سرمین</th><td>':'<div class="form-field">';
+    echo $edit?'<tr class="form-field"><th>'.esc_html__('رنگ سرمین','sermin').'</th><td>':'<div class="form-field">';
     wp_nonce_field('sermin_swatch','sermin_swatch_nonce');
-    echo '<label>کد رنگ (اختیاری) <input name="sermin_hex" dir="ltr" placeholder="#D4AF77" value="'.esc_attr($value).'"></label>';
+    echo '<label>'.esc_html__('کد رنگ (اختیاری) ','sermin').'<input name="sermin_hex" dir="ltr" placeholder="#D4AF77" value="'.esc_attr($value).'"></label>';
     echo $edit?'</td></tr>':'</div>';
 }
 add_action('created_pa_color','sermin_save_color');

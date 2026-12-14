@@ -10,5 +10,5 @@ echo '</nav>';
 $page=max(1,absint(get_query_var('paged')),absint(get_query_var('page')));
 $q=$custom?new WP_Query(['post_type'=>'post','posts_per_page'=>10,'paged'=>$page,'ignore_sticky_posts'=>true]):$GLOBALS['wp_query'];
 sermin_journal($q,$page===1);
-echo '<nav class="s-pager">'.wp_kses_post(paginate_links(['current'=>$page,'total'=>$q->max_num_pages])).'</nav>';
+echo '<nav class="s-pager">'.wp_kses_post((string)paginate_links(['current'=>$page,'total'=>$q->max_num_pages])).'</nav>';
 get_footer();

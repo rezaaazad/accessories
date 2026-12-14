@@ -3,10 +3,16 @@ namespace SerminFaraz;
 defined('ABSPATH') || exit;
 
 // Only queue IDs. Resolve recipient and status again at execution time.
+function admin_pattern($status){
+    return cfg($status==='processing'?'admin_pattern':'admin_wc-'.$status);
+}
+add_action('sermin_tracking_added',function($id){
+    if(ready() && cfg('track') && function_exists('as_enqueue_async_action')) as_enqueue_async_action('sermin_faraz_notify',[(int)$id,'tracking','customer'],'sermin-faraz',true);
+});
 function enqueue($id,$status){
     if(!ready() || !function_exists('as_enqueue_async_action')) return;
     foreach(['customer','manager'] as $target){
-        if($target==='manager' ? ($status!=='processing'||!cfg('manager')||!cfg('admin_pattern')) : !cfg('wc-'.$status)) continue;
+        if($target==='manager' ? (!cfg('manager')||!admin_pattern($status)) : !cfg('wc-'.$status)) continue;
         as_enqueue_async_action('sermin_faraz_notify',[(int)$id,$status,$target],'sermin-faraz',true);
     }
 }
@@ -20,27 +26,32 @@ foreach(['woocommerce_checkout_order_processed','woocommerce_store_api_checkout_
 add_action('sermin_faraz_notify',function($id,$status,$target){
     if(!function_exists('wc_get_order')) return;
     $order=wc_get_order($id);
-    if(!$order || !$order->has_status($status)) return;
+    $tracking=$status==='tracking';
+    if(!$order || (!$tracking && !$order->has_status($status))) return;
+    $code=$order->get_meta('_sermin_tracking');
+    if($tracking && !$code) return;
     $manager=$target==='manager';
-    $pattern=cfg($manager?'admin_pattern':'wc-'.$status);
+    $pattern=$tracking?cfg('track'):($manager?admin_pattern($status):cfg('wc-'.$status));
     if(!$pattern || !ready()) return;
-    $mark='_sf_sent_'.$target.'_'.$status;
+    $mark='_sf_sent_'.$target.'_'.$status.($tracking?'_'.md5($code):'');
     if($order->get_meta($mark)) return;
     $lock='sf_order_'.md5($id.$mark);
     if(!lock_once($lock,90)) return;
     try{
         $order->read_meta_data(true);
         if($order->get_meta($mark)) return;
-        $ok=send($manager?cfg('manager'):$order->get_billing_phone(),$pattern,['order'=>(string)$order->get_order_number()]);
+        $vars=['order'=>(string)$order->get_order_number()];
+        if($tracking) $vars['tracking']=$code;
+        $ok=send($manager?cfg('manager'):$order->get_billing_phone(),$pattern,$vars);
         if($ok){
             $order->update_meta_data($mark,time());
             $order->save_meta_data();
         }
-        $order->add_order_note('فراز • '.($manager?'مدیر':'مشتری').' • '.wc_get_order_status_name($status).' • '.($ok?'درخواست پذیرفته شد':'ارسال ناموفق؛ شماره، خط و الگو را بررسی کنید.'));
+        $order->add_order_note(__('فراز • ','sermin').($manager?__('مدیر','sermin'):__('مشتری','sermin')).' • '.wc_get_order_status_name($status).' • '.($ok?__('درخواست پذیرفته شد','sermin'):__('ارسال ناموفق؛ شماره، خط و الگو را بررسی کنید.','sermin')));
     } finally {delete_option($lock);}
 },10,3);
 add_filter('woocommerce_order_actions',function($actions){
-    $actions['sermin_retry']='تلاش مجدد پیامک‌های ناموفق وضعیت فعلی';
+    $actions['sermin_retry']=__('تلاش مجدد پیامک‌های ناموفق وضعیت فعلی','sermin');
     return $actions;
 });
-add_action('woocommerce_order_action_sermin_retry',function($o){enqueue($o->get_id(),$o->get_status());});
+add_action('woocommerce_order_action_sermin_retry',function($o){enqueue($o->get_id(),$o->get_status());do_action('sermin_tracking_added',$o->get_id());});

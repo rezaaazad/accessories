@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 function sermin_journal($query,$lead=true){
     if(!$query->have_posts()){
-        echo '<p>هنوز نوشته‌ای در این بخش منتشر نشده است.</p>';
+        echo '<p>'.esc_html__('هنوز نوشته‌ای در این بخش منتشر نشده است.','sermin').'</p>';
         return;
     }
     echo '<div class="s-posts '.($lead && sermin('lead')?'has-lead':'').'">';
@@ -14,7 +14,7 @@ function sermin_journal($query,$lead=true){
         <div><small><?php $cats=get_the_category(); echo esc_html($cats[0]->name??''); ?> • <?php echo esc_html(get_the_date()); ?></small>
         <?php the_title('<h2>','</h2>'); ?>
         <p><?php echo esc_html(wp_trim_words(wp_strip_all_tags(get_the_excerpt()),24)); ?></p>
-        <strong>مطالعه مطلب ←</strong></div></a></article>
+        <strong><?php esc_html_e('مطالعه مطلب ←','sermin'); ?></strong></div></a></article>
     <?php }
     echo '</div>';
     wp_reset_postdata();

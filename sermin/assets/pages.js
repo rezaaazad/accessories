@@ -17,7 +17,7 @@
    const control=document.createElement('button');
    control.type='button';
    control.textContent='+';
-   control.setAttribute('aria-label','زیرمنوی '+li.querySelector('a').textContent);
+   control.setAttribute('aria-label',serminText.msg10+li.querySelector('a').textContent);
    control.setAttribute('aria-expanded','false');
    submenu.hidden=true;
    control.onclick=()=>{

@@ -8,12 +8,12 @@ add_filter('body_class',function($classes){
     return $classes;
 });
 function sermin_pages(){
-    return ['about'=>'درباره ما','contact'=>'تماس با ما','blog'=>sermin('journal'),'faq'=>'پرسش‌های متداول','shipping'=>'ارسال و بازگشت کالا'];
+    return ['about'=>__('درباره ما','sermin'),'contact'=>__('تماس با ما','sermin'),'blog'=>sermin('journal'),'faq'=>__('پرسش‌های متداول','sermin'),'shipping'=>__('ارسال و بازگشت کالا','sermin')];
 }
 add_action('admin_menu',function(){
-    add_theme_page('برگه‌های سرمین','برگه‌های سرمین','edit_theme_options','sermin-pages',function(){
+    add_theme_page(__('برگه‌های سرمین','sermin'),__('برگه‌های سرمین','sermin'),'edit_theme_options','sermin-pages',function(){
         if(!current_user_can('publish_pages')) return;
-        echo '<div class="wrap"><h1>برگه‌های سرمین</h1><p>برگه‌های جدید پیش‌نویس هستند. متن، تصویر و اطلاعات واقعی را اضافه و سپس منتشر کنید. محتوای موجود تغییر نمی‌کند.</p>';
+        echo '<div class="wrap"><h1>'.esc_html__('برگه‌های سرمین','sermin').'</h1><p>'.esc_html__('برگه‌های جدید پیش‌نویس هستند. متن، تصویر و اطلاعات واقعی را اضافه و سپس منتشر کنید. محتوای موجود تغییر نمی‌کند.','sermin').'</p>';
         if(isset($_POST['sermin_create'])) check_admin_referer('sermin_pages');
         foreach(sermin_pages() as $slug=>$name){
             $page=get_page_by_path($slug);
@@ -25,7 +25,7 @@ add_action('admin_menu',function(){
         }
         echo '<form method="post">';
         wp_nonce_field('sermin_pages');
-        submit_button('ساخت برگه‌های جدید','primary','sermin_create');
+        submit_button(__('ساخت برگه‌های جدید','sermin'),'primary','sermin_create');
         echo '</form></div>';
     });
 });
@@ -54,7 +54,7 @@ function sermin_tree(&$groups,$parent){
         $ln=get_term_link($t);
         if(is_wp_error($ln)) continue;
         if($nested) echo '<details><summary>'.esc_html($t->name).'</summary>';
-        echo '<a href="'.esc_url($ln).'">'.($nested?'همهٔ ':'').esc_html($t->name).'</a>';
+        echo '<a href="'.esc_url($ln).'">'.($nested?__('همهٔ ','sermin'):'').esc_html($t->name).'</a>';
         if($nested){sermin_tree($groups,$t->term_id);echo '</details>';}
     }
 }
@@ -62,12 +62,11 @@ function sermin_dock(){
     if(!sermin('bar_enabled') || !class_exists('WooCommerce')) return;
     $entries=[
         'home'=>[home_url('/'),'nav_home',is_front_page()],
-        'shop'=>[sermin_shop(),'nav_shop',is_shop()||is_product()],
         'grid'=>['#s-nav','nav_categories',is_product_taxonomy()],
         'bag'=>[wc_get_cart_url(),'nav_cart',is_cart()],
         'user'=>[wc_get_page_permalink('myaccount'),'nav_user',is_account_page()],
     ];
-    echo '<nav class="s-dock" aria-label="دسترسی سریع">';
+    echo '<nav class="s-dock" aria-label="'.esc_attr__('دسترسی سریع','sermin').'">';
     foreach($entries as $icon=>[$url,$label,$active]){
         echo '<a href="'.esc_url($url).'" '.($active?'aria-current="page"':'').($icon==='grid'?' data-open="s-nav" data-cats="1"':($icon==='bag'?' data-open="s-cart"':'')).'><span>';
         sermin_icon($icon);
@@ -89,16 +88,16 @@ function sermin_badge_enamad(){
     $src=sermin('badge_src')?:sermin('badge');
     if(!$src || wp_parse_url($url,PHP_URL_HOST)!=='trustseal.enamad.ir' || wp_parse_url($url,PHP_URL_SCHEME)!=='https') return;
     if(sermin('badge_src') && (wp_parse_url($src,PHP_URL_HOST)!=='trustseal.enamad.ir' || wp_parse_url($src,PHP_URL_SCHEME)!=='https')) return;
-    echo '<a class="s-trust" target="_blank" rel="noopener" referrerpolicy="origin" href="'.esc_url($url).'"><img alt="نماد اعتماد الکترونیکی" width="104" loading="lazy" referrerpolicy="origin" referrer="'.esc_attr(sermin('badge_ref')).'" src="'.esc_url($src).'"></a>';
+    echo '<a class="s-trust" target="_blank" rel="noopener" referrerpolicy="origin" href="'.esc_url($url).'"><img alt="'.esc_attr__('نماد اعتماد الکترونیکی','sermin').'" width="104" loading="lazy" referrerpolicy="origin" referrer="'.esc_attr(sermin('badge_ref')).'" src="'.esc_url($src).'"></a>';
 }
 add_action('wp_enqueue_scripts',function(){
-    wp_enqueue_style('sermin-pages',sermin_asset('pages.css'),['sermin'],'1.1.0');
-    wp_enqueue_script('sermin-pages',sermin_asset('pages.js'),['sermin'],'1.1.0',true);
+    wp_enqueue_style('sermin-pages',sermin_asset('pages.css'),['sermin'],'2.0.0');
+    wp_enqueue_script('sermin-pages',sermin_asset('pages.js'),['sermin'],'2.0.0',true);
 },100);
 add_action('woocommerce_before_account_navigation',function(){
     $u=wp_get_current_user();
     $bg=sermin('account_image')?:sermin_asset('hero.webp');
-    echo '<div class="s-welcome"><img src="'.esc_url($bg).'" alt=""><div><small>'.esc_html(sermin('greet')).'</small><h2>'.esc_html($u->display_name).'</h2><a href="'.esc_url(wc_get_account_endpoint_url('edit-account')).'">ویرایش حساب ←</a></div></div>';
+    echo '<div class="s-welcome"><img src="'.esc_url($bg).'" alt=""><div><small>'.esc_html(sermin('greet')).'</small><h2>'.esc_html($u->display_name).'</h2><a href="'.esc_url(wc_get_account_endpoint_url('edit-account')).'">'.esc_html__('ویرایش حساب ←','sermin').'</a></div></div>';
 });
 add_action('woocommerce_add_to_cart',function(){
     if(!wp_doing_ajax() && !is_admin() && !defined('REST_REQUEST') && WC()->session && sermin('auto_cart')) WC()->session->set('sermin_added',true);

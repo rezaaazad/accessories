@@ -1,0 +1,1364 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Sermin 2.0.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: sermin/functions.php:9
+msgid "منوی اصلی سرمین"
+msgstr ""
+
+#: sermin/functions.php:9
+msgid "پایین صفحه"
+msgstr ""
+
+#: sermin/functions.php:27
+msgid "در حال دریافت…"
+msgstr ""
+
+#: sermin/functions.php:28
+msgid "حذف"
+msgstr ""
+
+#: sermin/functions.php:29
+msgid "دریافت محصولات انجام نشد."
+msgstr ""
+
+#: sermin/functions.php:30 sermin-iran/orders.php:53
+msgid "کالا"
+msgstr ""
+
+#: sermin/functions.php:31
+msgid "قیمت"
+msgstr ""
+
+#: sermin/functions.php:32 sermin-iran/manager.php:71
+msgid "موجودی"
+msgstr ""
+
+#: sermin/functions.php:33 sermin-iran/manager.php:87
+msgid "موجود"
+msgstr ""
+
+#: sermin/functions.php:34 sermin-iran/manager.php:87
+msgid "ناموجود"
+msgstr ""
+
+#: sermin/functions.php:35
+msgid "پاک کردن فهرست"
+msgstr ""
+
+#: sermin/functions.php:36
+msgid "دریافت اطلاعات انجام نشد."
+msgstr ""
+
+#: sermin/functions.php:37
+msgid "زیرمنوی "
+msgstr ""
+
+#: sermin/functions.php:85 sermin/functions.php:87
+msgid "جستجو"
+msgstr ""
+
+#: sermin/functions.php:92
+msgid "بستن"
+msgstr ""
+
+#: sermin/header.php:10
+msgid "رفتن به محتوا"
+msgstr ""
+
+#: sermin/header.php:16 sermin/header.php:30
+msgid "منو"
+msgstr ""
+
+#: sermin/header.php:23 sermin/inc/settings.php:45
+msgid "حساب من"
+msgstr ""
+
+#: sermin/header.php:28 sermin/inc/settings.php:43
+msgid "منوی اصلی"
+msgstr ""
+
+#: sermin/inc/experience.php:11
+msgid "درباره ما"
+msgstr ""
+
+#: sermin/inc/experience.php:11
+msgid "تماس با ما"
+msgstr ""
+
+#: sermin/inc/experience.php:11
+msgid "پرسش‌های متداول"
+msgstr ""
+
+#: sermin/inc/experience.php:11
+msgid "ارسال و بازگشت کالا"
+msgstr ""
+
+#: sermin/inc/experience.php:14 sermin/inc/experience.php:14 sermin/inc/experience.php:16
+msgid "برگه‌های سرمین"
+msgstr ""
+
+#: sermin/inc/experience.php:16
+msgid "برگه‌های جدید پیش‌نویس هستند. متن، تصویر و اطلاعات واقعی را اضافه و سپس منتشر کنید. محتوای موجود تغییر نمی‌کند."
+msgstr ""
+
+#: sermin/inc/experience.php:28
+msgid "ساخت برگه‌های جدید"
+msgstr ""
+
+#: sermin/inc/experience.php:57
+msgid "همهٔ "
+msgstr ""
+
+#: sermin/inc/experience.php:69
+msgid "دسترسی سریع"
+msgstr ""
+
+#: sermin/inc/experience.php:91
+msgid "نماد اعتماد الکترونیکی"
+msgstr ""
+
+#: sermin/inc/experience.php:100
+msgid "ویرایش حساب ←"
+msgstr ""
+
+#: sermin/inc/journal.php:5
+msgid "هنوز نوشته‌ای در این بخش منتشر نشده است."
+msgstr ""
+
+#: sermin/inc/journal.php:17
+msgid "مطالعه مطلب ←"
+msgstr ""
+
+#: sermin/inc/retail.php:4
+msgid "اسنپ‌پی"
+msgstr ""
+
+#: sermin/inc/retail.php:4
+msgid "ترب‌پی"
+msgstr ""
+
+#: sermin/inc/retail.php:4
+msgid "دیجی‌پی"
+msgstr ""
+
+#: sermin/inc/retail.php:4
+msgid "ازکی‌وام"
+msgstr ""
+
+#: sermin/inc/retail.php:16
+msgid "قسطی با %1$s • %2$d قسط حدوداً"
+msgstr ""
+
+#: sermin/inc/retail.php:23 sermin/inc/retail.php:66
+msgid "مقایسه"
+msgstr ""
+
+#: sermin/inc/retail.php:34
+msgid "جدول سایز • جداکننده |"
+msgstr ""
+
+#: sermin/inc/retail.php:42
+msgid "راهنمای سایز"
+msgstr ""
+
+#: sermin/inc/retail.php:57
+msgid "پرداخت ثبت شد. جزئیات سفارش را در ادامه ببینید."
+msgstr ""
+
+#: sermin/inc/retail.php:58
+msgid "پرداخت تکمیل نشده است."
+msgstr ""
+
+#: sermin/inc/retail.php:59
+msgid "سفارش در انتظار تأیید پرداخت است. پیش از پرداخت مجدد وضعیت را بررسی کنید."
+msgstr ""
+
+#: sermin/inc/retail.php:67
+msgid "مقایسه محصولات"
+msgstr ""
+
+#: sermin/inc/retail.php:72
+msgid "تماس"
+msgstr ""
+
+#: sermin/inc/retail.php:73
+msgid "واتس‌اپ"
+msgstr ""
+
+#: sermin/inc/settings.php:9
+msgid "رنگ و اندازه"
+msgstr ""
+
+#: sermin/inc/settings.php:10
+msgid "رنگ تیتر و آیکن"
+msgstr ""
+
+#: sermin/inc/settings.php:11
+msgid "زمینه دکمه"
+msgstr ""
+
+#: sermin/inc/settings.php:12 sermin/inc/settings.php:80
+msgid "متن دکمه"
+msgstr ""
+
+#: sermin/inc/settings.php:13
+msgid "پس‌زمینه سایت"
+msgstr ""
+
+#: sermin/inc/settings.php:14
+msgid "متن اصلی"
+msgstr ""
+
+#: sermin/inc/settings.php:15
+msgid "خطوط جداکننده"
+msgstr ""
+
+#: sermin/inc/settings.php:16
+msgid "عرض محتوا"
+msgstr ""
+
+#: sermin/inc/settings.php:17
+msgid "اندازه متن"
+msgstr ""
+
+#: sermin/inc/settings.php:18
+msgid "گردی گوشه‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:19
+msgid "فاصله کارت‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:21
+msgid "سربرگ و پایین صفحه"
+msgstr ""
+
+#: sermin/inc/settings.php:22
+msgid "نام فروشگاه"
+msgstr ""
+
+#: sermin/inc/settings.php:23
+msgid "لوگوی تصویری"
+msgstr ""
+
+#: sermin/inc/settings.php:24
+msgid "پیام بالای صفحه (خالی برای حذف)"
+msgstr ""
+
+#: sermin/inc/settings.php:25
+msgid "پیوند پیام"
+msgstr ""
+
+#: sermin/inc/settings.php:26
+msgid "رنگ نوار پیام"
+msgstr ""
+
+#: sermin/inc/settings.php:27
+msgid "سربرگ چسبان"
+msgstr ""
+
+#: sermin/inc/settings.php:28
+msgid "متن جستجو"
+msgstr ""
+
+#: sermin/inc/settings.php:28
+msgid "جستجو…"
+msgstr ""
+
+#: sermin/inc/settings.php:29
+msgid "توضیح پایین صفحه"
+msgstr ""
+
+#: sermin/inc/settings.php:29
+msgid "اکسسوری، استیل و بدلیجات سرمین"
+msgstr ""
+
+#: sermin/inc/settings.php:30
+msgid "شماره تماس"
+msgstr ""
+
+#: sermin/inc/settings.php:31
+msgid "پیوند اینستاگرام"
+msgstr ""
+
+#: sermin/inc/settings.php:32
+msgid "متن حقوق سایت"
+msgstr ""
+
+#: sermin/inc/settings.php:32
+msgid "تمامی حقوق برای سرمین محفوظ است."
+msgstr ""
+
+#: sermin/inc/settings.php:33
+msgid "رنگ پاورقی"
+msgstr ""
+
+#: sermin/inc/settings.php:35
+msgid "منو و سربرگ"
+msgstr ""
+
+#: sermin/inc/settings.php:36
+msgid "رنگ سربرگ"
+msgstr ""
+
+#: sermin/inc/settings.php:37
+msgid "چیدمان سربرگ"
+msgstr ""
+
+#: sermin/inc/settings.php:37
+msgid "لوگو وسط"
+msgstr ""
+
+#: sermin/inc/settings.php:37
+msgid "لوگو راست و منو در یک ردیف"
+msgstr ""
+
+#: sermin/inc/settings.php:38
+msgid "نوار پایین موبایل"
+msgstr ""
+
+#: sermin/inc/settings.php:39
+msgid "رنگ نوار پایین"
+msgstr ""
+
+#: sermin/inc/settings.php:40
+msgid "صفحه نخست"
+msgstr ""
+
+#: sermin/inc/settings.php:40
+msgid "خانه"
+msgstr ""
+
+#: sermin/inc/settings.php:41 sermin/inc/settings.php:41
+msgid "فروشگاه"
+msgstr ""
+
+#: sermin/inc/settings.php:42
+msgid "عنوان دسته‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:42 sermin/inc/settings.php:162
+msgid "دسته‌بندی‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:43
+msgid "عنوان منوی اصلی"
+msgstr ""
+
+#: sermin/inc/settings.php:44 sermin/inc/settings.php:95
+msgid "عنوان سبد"
+msgstr ""
+
+#: sermin/inc/settings.php:44 sermin/inc/settings.php:47 sermin/inc/settings.php:95
+msgid "سبد خرید"
+msgstr ""
+
+#: sermin/inc/settings.php:45
+msgid "عنوان حساب"
+msgstr ""
+
+#: sermin/inc/settings.php:46
+msgid "باز شدن خودکار سبد پس از خرید"
+msgstr ""
+
+#: sermin/inc/settings.php:47
+msgid "پنجره وسط"
+msgstr ""
+
+#: sermin/inc/settings.php:47
+msgid "کشویی"
+msgstr ""
+
+#: sermin/inc/settings.php:49
+msgid "ارتباط، پاورقی و اعتماد"
+msgstr ""
+
+#: sermin/inc/settings.php:50
+msgid "چیدمان پاورقی"
+msgstr ""
+
+#: sermin/inc/settings.php:50
+msgid "ستونی"
+msgstr ""
+
+#: sermin/inc/settings.php:50
+msgid "وسط‌چین"
+msgstr ""
+
+#: sermin/inc/settings.php:51
+msgid "لوگوی پایین صفحه"
+msgstr ""
+
+#: sermin/inc/settings.php:52
+msgid "تصویر نماد اعتماد"
+msgstr ""
+
+#: sermin/inc/settings.php:53
+msgid "نشانی تأیید نماد در trustseal.enamad.ir"
+msgstr ""
+
+#: sermin/inc/settings.php:54
+msgid "آدرس رسمی تصویر نماد از کد اینماد"
+msgstr ""
+
+#: sermin/inc/settings.php:55
+msgid "مقدار referrer در کد نماد"
+msgstr ""
+
+#: sermin/inc/settings.php:56
+msgid "ایمیل پشتیبانی"
+msgstr ""
+
+#: sermin/inc/settings.php:57
+msgid "نشانی"
+msgstr ""
+
+#: sermin/inc/settings.php:58
+msgid "ساعت پاسخگویی"
+msgstr ""
+
+#: sermin/inc/settings.php:59
+msgid "سؤال و جواب، هر خط سؤال | پاسخ"
+msgstr ""
+
+#: sermin/inc/settings.php:60
+msgid "تصویر درباره ما"
+msgstr ""
+
+#: sermin/inc/settings.php:61
+msgid "تصویر تماس با ما"
+msgstr ""
+
+#: sermin/inc/settings.php:62
+msgid "عنوان لینک‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:62
+msgid "همراه سرمین"
+msgstr ""
+
+#: sermin/inc/settings.php:63
+msgid "عنوان اطلاعات تماس"
+msgstr ""
+
+#: sermin/inc/settings.php:63
+msgid "راه‌های ارتباطی"
+msgstr ""
+
+#: sermin/inc/settings.php:65
+msgid "مجله و پنل مشتری"
+msgstr ""
+
+#: sermin/inc/settings.php:66
+msgid "نام بلاگ"
+msgstr ""
+
+#: sermin/inc/settings.php:66
+msgid "مجله سرمین"
+msgstr ""
+
+#: sermin/inc/settings.php:67
+msgid "ستون‌های بلاگ"
+msgstr ""
+
+#: sermin/inc/settings.php:68
+msgid "نمایش ویژه اولین نوشته"
+msgstr ""
+
+#: sermin/inc/settings.php:69
+msgid "مطالب مجله در انتهای صفحه نخست"
+msgstr ""
+
+#: sermin/inc/settings.php:70
+msgid "خوشامدگویی"
+msgstr ""
+
+#: sermin/inc/settings.php:70
+msgid "به سرمین خوش اومدی"
+msgstr ""
+
+#: sermin/inc/settings.php:71
+msgid "عنوان تسویه"
+msgstr ""
+
+#: sermin/inc/settings.php:71
+msgid "تکمیل خرید"
+msgstr ""
+
+#: sermin/inc/settings.php:72
+msgid "توضیحات پرداخت"
+msgstr ""
+
+#: sermin/inc/settings.php:73
+msgid "عکس پس‌زمینه پنل مشتری"
+msgstr ""
+
+#: sermin/inc/settings.php:75 sermin/inc/settings.php:162
+msgid "بنر اصلی"
+msgstr ""
+
+#: sermin/inc/settings.php:76
+msgid "تصویر دسکتاپ"
+msgstr ""
+
+#: sermin/inc/settings.php:77
+msgid "تصویر مستقل موبایل"
+msgstr ""
+
+#: sermin/inc/settings.php:78
+msgid "تیتر"
+msgstr ""
+
+#: sermin/inc/settings.php:78
+msgid "درخشش روزمره"
+msgstr ""
+
+#: sermin/inc/settings.php:79
+msgid "زیرتیتر"
+msgstr ""
+
+#: sermin/inc/settings.php:80
+msgid "مشاهده کالکشن"
+msgstr ""
+
+#: sermin/inc/settings.php:81
+msgid "لینک دکمه (پیش‌فرض فروشگاه)"
+msgstr ""
+
+#: sermin/inc/settings.php:82
+msgid "رنگ تیتر بنر"
+msgstr ""
+
+#: sermin/inc/settings.php:83
+msgid "جای متن در دسکتاپ"
+msgstr ""
+
+#: sermin/inc/settings.php:83 sermin/inc/settings.php:85 sermin/inc/settings.php:119 sermin/inc/settings.php:120
+msgid "راست"
+msgstr ""
+
+#: sermin/inc/settings.php:83 sermin/inc/settings.php:85 sermin/inc/settings.php:119 sermin/inc/settings.php:120
+msgid "چپ"
+msgstr ""
+
+#: sermin/inc/settings.php:83 sermin/inc/settings.php:85
+msgid "وسط"
+msgstr ""
+
+#: sermin/inc/settings.php:84
+msgid "ارتفاع بنر دسکتاپ"
+msgstr ""
+
+#: sermin/inc/settings.php:84
+msgid "کوتاه"
+msgstr ""
+
+#: sermin/inc/settings.php:84
+msgid "معمولی"
+msgstr ""
+
+#: sermin/inc/settings.php:84
+msgid "بلند"
+msgstr ""
+
+#: sermin/inc/settings.php:85
+msgid "مرکز برش تصویر موبایل"
+msgstr ""
+
+#: sermin/inc/settings.php:85
+msgid "کمی چپ"
+msgstr ""
+
+#: sermin/inc/settings.php:85
+msgid "کمی راست"
+msgstr ""
+
+#: sermin/inc/settings.php:87 sermin/inc/settings.php:146
+msgid "چیدمان خانه"
+msgstr ""
+
+#: sermin/inc/settings.php:88
+msgid "تعداد کالا در هر بخش"
+msgstr ""
+
+#: sermin/inc/settings.php:89
+msgid "عکس بنر دوم"
+msgstr ""
+
+#: sermin/inc/settings.php:90
+msgid "پیوند بنر دوم"
+msgstr ""
+
+#: sermin/inc/settings.php:92
+msgid "نوشته‌های فروشگاه"
+msgstr ""
+
+#: sermin/inc/settings.php:93
+msgid "حساب مشتری"
+msgstr ""
+
+#: sermin/inc/settings.php:93
+msgid "حساب کاربری"
+msgstr ""
+
+#: sermin/inc/settings.php:94
+msgid "فهرست ذخیره"
+msgstr ""
+
+#: sermin/inc/settings.php:94 sermin/inc/settings.php:122
+msgid "علاقه‌مندی‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:96
+msgid "عنوان فیلتر"
+msgstr ""
+
+#: sermin/inc/settings.php:96
+msgid "فیلترها"
+msgstr ""
+
+#: sermin/inc/settings.php:97
+msgid "عنوان قیمت"
+msgstr ""
+
+#: sermin/inc/settings.php:97
+msgid "محدوده قیمت"
+msgstr ""
+
+#: sermin/inc/settings.php:98
+msgid "گزینه موجودی"
+msgstr ""
+
+#: sermin/inc/settings.php:98
+msgid "فقط کالاهای موجود"
+msgstr ""
+
+#: sermin/inc/settings.php:99
+msgid "دکمه فیلتر"
+msgstr ""
+
+#: sermin/inc/settings.php:99
+msgid "اعمال فیلتر"
+msgstr ""
+
+#: sermin/inc/settings.php:100
+msgid "دکمه بازنشانی"
+msgstr ""
+
+#: sermin/inc/settings.php:100
+msgid "پاک کردن"
+msgstr ""
+
+#: sermin/inc/settings.php:101
+msgid "عنوان راهنما"
+msgstr ""
+
+#: sermin/inc/settings.php:101 sermin/inc/store.php:53
+msgid "نحوه نگهداری"
+msgstr ""
+
+#: sermin/inc/settings.php:102
+msgid "عنوان محصولات مرتبط"
+msgstr ""
+
+#: sermin/inc/settings.php:102
+msgid "محصولات مرتبط"
+msgstr ""
+
+#: sermin/inc/settings.php:103
+msgid "متن شبکه اجتماعی"
+msgstr ""
+
+#: sermin/inc/settings.php:103
+msgid "اینستاگرام"
+msgstr ""
+
+#: sermin/inc/settings.php:104
+msgid "علاقه‌مندی خالی"
+msgstr ""
+
+#: sermin/inc/settings.php:104
+msgid "هنوز محصولی ذخیره نکردید."
+msgstr ""
+
+#: sermin/inc/settings.php:105
+msgid "جستجوی بدون نتیجه"
+msgstr ""
+
+#: sermin/inc/settings.php:105
+msgid "محصولی پیدا نشد."
+msgstr ""
+
+#: sermin/inc/settings.php:107 sermin/inc/settings.php:155 sermin/inc/settings.php:156 sermin/inc/settings.php:157
+msgid "دسته‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:108
+msgid "نمای دسکتاپ"
+msgstr ""
+
+#: sermin/inc/settings.php:108 sermin/inc/settings.php:109
+msgid "مستطیل"
+msgstr ""
+
+#: sermin/inc/settings.php:108 sermin/inc/settings.php:109
+msgid "گرد"
+msgstr ""
+
+#: sermin/inc/settings.php:108 sermin/inc/settings.php:109 sermin/inc/settings.php:117
+msgid "مربع"
+msgstr ""
+
+#: sermin/inc/settings.php:109
+msgid "نمای موبایل"
+msgstr ""
+
+#: sermin/inc/settings.php:110
+msgid "نمایش در فروشگاه"
+msgstr ""
+
+#: sermin/inc/settings.php:112
+msgid "فروشگاه و محصول"
+msgstr ""
+
+#: sermin/inc/settings.php:113
+msgid "عنوان فروشگاه"
+msgstr ""
+
+#: sermin/inc/settings.php:113 sermin/inc/settings.php:170
+msgid "فروشگاه سرمین"
+msgstr ""
+
+#: sermin/inc/settings.php:114
+msgid "ستون دسکتاپ"
+msgstr ""
+
+#: sermin/inc/settings.php:115
+msgid "ستون موبایل"
+msgstr ""
+
+#: sermin/inc/settings.php:116
+msgid "تعداد در صفحه"
+msgstr ""
+
+#: sermin/inc/settings.php:117
+msgid "نسبت عکس محصول"
+msgstr ""
+
+#: sermin/inc/settings.php:117
+msgid "عمودی"
+msgstr ""
+
+#: sermin/inc/settings.php:117
+msgid "افقی"
+msgstr ""
+
+#: sermin/inc/settings.php:117
+msgid "عریض"
+msgstr ""
+
+#: sermin/inc/settings.php:118
+msgid "نمایش فیلترها"
+msgstr ""
+
+#: sermin/inc/settings.php:119
+msgid "محل فیلترها"
+msgstr ""
+
+#: sermin/inc/settings.php:120
+msgid "جای گالری"
+msgstr ""
+
+#: sermin/inc/settings.php:121
+msgid "خرید از فهرست"
+msgstr ""
+
+#: sermin/inc/settings.php:123
+msgid "درخواست بسته‌بندی هدیه بدون هزینه"
+msgstr ""
+
+#: sermin/inc/settings.php:124
+msgid "عنوان گزینه هدیه"
+msgstr ""
+
+#: sermin/inc/settings.php:124
+msgid "بسته‌بندی هدیه"
+msgstr ""
+
+#: sermin/inc/settings.php:125
+msgid "راهنمای نگهداری پیش‌فرض"
+msgstr ""
+
+#: sermin/inc/settings.php:125
+msgid "برای حفظ ظاهر اکسسوری، از تماس مستقیم با عطر و مواد شوینده خودداری کنید."
+msgstr ""
+
+#: sermin/inc/settings.php:126
+msgid "عنوان محصولات مکمل"
+msgstr ""
+
+#: sermin/inc/settings.php:126
+msgid "ست پیشنهادی"
+msgstr ""
+
+#: sermin/inc/settings.php:127
+msgid "متن دکمه خرید تکی"
+msgstr ""
+
+#: sermin/inc/settings.php:127
+msgid "افزودن به سبد خرید"
+msgstr ""
+
+#: sermin/inc/settings.php:130
+msgid "خرید و موبایل"
+msgstr ""
+
+#: sermin/inc/settings.php:131
+msgid "نمایش اقساط در کارت"
+msgstr ""
+
+#: sermin/inc/settings.php:132
+msgid "نمایش اقساط محصول"
+msgstr ""
+
+#: sermin/inc/settings.php:133
+msgid "راهنمای سایز • ستون‌ها با | و هر ردیف در خط جدید"
+msgstr ""
+
+#: sermin/inc/settings.php:134
+msgid "مقایسه کالاها"
+msgstr ""
+
+#: sermin/inc/settings.php:135
+msgid "واتس‌اپ • شماره با پیش‌شماره کشور"
+msgstr ""
+
+#: sermin/inc/settings.php:136
+msgid "دکمه شناور تماس"
+msgstr ""
+
+#: sermin/inc/settings.php:137
+msgid "وب‌اپ قابل نصب"
+msgstr ""
+
+#: sermin/inc/settings.php:138
+msgid "آیکون مربعی ۵۱۲ پیکسل"
+msgstr ""
+
+#: sermin/inc/settings.php:141 sermin/inc/settings.php:142 sermin/inc/settings.php:143 sermin/inc/settings.php:144
+msgid "شرایط اقساط"
+msgstr ""
+
+#: sermin/inc/settings.php:141
+msgid " • شناسه دقیق افزونه درگاه"
+msgstr ""
+
+#: sermin/inc/settings.php:142
+msgid " • حداقل تومان"
+msgstr ""
+
+#: sermin/inc/settings.php:143
+msgid " • حداکثر تومان (صفر بدون سقف)"
+msgstr ""
+
+#: sermin/inc/settings.php:144
+msgid " • تعداد اقساط مساوی"
+msgstr ""
+
+#: sermin/inc/settings.php:149
+msgid "نمایش %s"
+msgstr ""
+
+#: sermin/inc/settings.php:150
+msgid "ترتیب %s (عدد کوچک‌تر بالاتر)"
+msgstr ""
+
+#: sermin/inc/settings.php:151
+msgid "عنوان %s"
+msgstr ""
+
+#: sermin/inc/settings.php:153
+msgid "گردنبند"
+msgstr ""
+
+#: sermin/inc/settings.php:153
+msgid "گوشواره"
+msgstr ""
+
+#: sermin/inc/settings.php:153
+msgid "دستبند"
+msgstr ""
+
+#: sermin/inc/settings.php:153
+msgid "انگشتر"
+msgstr ""
+
+#: sermin/inc/settings.php:155
+msgid "جایگاه %s • عنوان (خالی برای حذف)"
+msgstr ""
+
+#: sermin/inc/settings.php:156
+msgid "عکس %s"
+msgstr ""
+
+#: sermin/inc/settings.php:157
+msgid "لینک %s (خودکار با نام دسته)"
+msgstr ""
+
+#: sermin/inc/settings.php:162
+msgid "تازه‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:162
+msgid "بنر دوم"
+msgstr ""
+
+#: sermin/inc/settings.php:162
+msgid "منتخب سرمین"
+msgstr ""
+
+#: sermin/inc/settings.php:162
+msgid "تخفیف‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:162
+msgid "پرفروش‌ها"
+msgstr ""
+
+#: sermin/inc/settings.php:162
+msgid "محتوای برگه نخست"
+msgstr ""
+
+#: sermin/inc/store.php:15
+msgid "علاقه‌مندی"
+msgstr ""
+
+#: sermin/inc/store.php:53
+msgid "برای استفاده از متن عمومی سرمین خالی بگذارید."
+msgstr ""
+
+#: sermin/inc/store.php:90
+msgid "دسته‌بندی"
+msgstr ""
+
+#: sermin/inc/store.php:91 sermin/inc/store.php:104
+msgid "همه"
+msgstr ""
+
+#: sermin/inc/store.php:94
+msgid "از"
+msgstr ""
+
+#: sermin/inc/store.php:94
+msgid "تا"
+msgstr ""
+
+#: sermin/inc/store.php:122 sermin/inc/store.php:126
+msgid "بله"
+msgstr ""
+
+#: sermin/inc/store.php:135
+msgid "رنگ سرمین"
+msgstr ""
+
+#: sermin/inc/store.php:137
+msgid "کد رنگ (اختیاری) "
+msgstr ""
+
+#: sermin/index.php:4
+msgid "جستجو برای %s"
+msgstr ""
+
+#: sermin/index.php:21
+msgid "چیزی پیدا نشد"
+msgstr ""
+
+#: sermin/index.php:22
+msgid "بازگشت به فروشگاه"
+msgstr ""
+
+#: sermin/page.php:7
+msgid "۱  سبد خرید"
+msgstr ""
+
+#: sermin/page.php:7
+msgid "۲  اطلاعات و پرداخت"
+msgstr ""
+
+#: sermin/page.php:7
+msgid "۳  نتیجه سفارش"
+msgstr ""
+
+#: sermin/single.php:10
+msgid "بیشتر بخوانید"
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:7
+msgid "سفارش‌های من"
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:7
+msgid "نشانی‌ها"
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:7
+msgid "مشخصات من"
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:11
+msgid "آخرین سفارش‌ها"
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:11
+msgid "مشاهده همه ←"
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:13
+msgid "سفارشی ثبت نکردید. از تازه‌های سرمین شروع کنید."
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:14
+msgid "دیدن فروشگاه"
+msgstr ""
+
+#: sermin/woocommerce/myaccount/dashboard.php:17
+msgid "سفارش"
+msgstr ""
+
+#: sermin-faraz/login.php:27
+msgid "ورود پیامکی فعال است • "
+msgstr ""
+
+#: sermin-faraz/login.php:32
+msgid "ارسال مجدد تا "
+msgstr ""
+
+#: sermin-faraz/login.php:33
+msgid " ثانیه"
+msgstr ""
+
+#: sermin-faraz/login.php:34
+msgid "تأیید کد"
+msgstr ""
+
+#: sermin-faraz/login.php:35 sermin-faraz/login.php:49
+msgid "ارسال کد"
+msgstr ""
+
+#: sermin-faraz/login.php:36
+msgid "لطفاً صبر کنید…"
+msgstr ""
+
+#: sermin-faraz/login.php:37 sermin-faraz/login.php:60
+msgid "صفحه را تازه کنید."
+msgstr ""
+
+#: sermin-faraz/login.php:38
+msgid "کد تا دو دقیقه معتبر است. ارسال مجدد پس از یک دقیقه."
+msgstr ""
+
+#: sermin-faraz/login.php:39
+msgid "ارتباط برقرار نشد. دوباره تلاش کنید."
+msgstr ""
+
+#: sermin-faraz/login.php:45
+msgid "تأیید شماره برای ورود پیامکی"
+msgstr ""
+
+#: sermin-faraz/login.php:45
+msgid "ورود یا عضویت با موبایل"
+msgstr ""
+
+#: sermin-faraz/login.php:45
+msgid "ورود با موبایل"
+msgstr ""
+
+#: sermin-faraz/login.php:47
+msgid "شماره موبایل"
+msgstr ""
+
+#: sermin-faraz/login.php:48
+msgid "کد یک‌بارمصرف"
+msgstr ""
+
+#: sermin-faraz/login.php:50
+msgid "تغییر شماره"
+msgstr ""
+
+#: sermin-faraz/login.php:50
+msgid "ارسال مجدد"
+msgstr ""
+
+#: sermin-faraz/login.php:57
+msgid "کد معتبر نیست یا منقضی شده است."
+msgstr ""
+
+#: sermin-faraz/login.php:62
+msgid "شماره موبایل را بررسی کنید."
+msgstr ""
+
+#: sermin-faraz/login.php:70
+msgid "برای ارسال مجدد کمی صبر کنید."
+msgstr ""
+
+#: sermin-faraz/login.php:75
+msgid "سقف ارسال ساعتی پر شده است."
+msgstr ""
+
+#: sermin-faraz/login.php:81
+msgid "ارسال کد انجام نشد. دوباره تلاش کنید."
+msgstr ""
+
+#: sermin-faraz/login.php:87
+msgid "چند لحظه بعد تلاش کنید."
+msgstr ""
+
+#: sermin-faraz/login.php:110
+msgid "با روش قبلی وارد شوید و شماره را در جزئیات حساب تأیید کنید."
+msgstr ""
+
+#: sermin-faraz/login.php:114
+msgid "مشتری سرمین"
+msgstr ""
+
+#: sermin-faraz/orders.php:50
+msgid "فراز • "
+msgstr ""
+
+#: sermin-faraz/orders.php:50
+msgid "مدیر"
+msgstr ""
+
+#: sermin-faraz/orders.php:50
+msgid "مشتری"
+msgstr ""
+
+#: sermin-faraz/orders.php:50
+msgid "درخواست پذیرفته شد"
+msgstr ""
+
+#: sermin-faraz/orders.php:50
+msgid "ارسال ناموفق؛ شماره، خط و الگو را بررسی کنید."
+msgstr ""
+
+#: sermin-faraz/orders.php:54
+msgid "تلاش مجدد پیامک‌های ناموفق وضعیت فعلی"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:42 sermin-faraz/sermin-faraz.php:42
+msgid "فراز سرمین"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:45
+msgid "کلید API"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:45
+msgid "خط خدماتی"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:45
+msgid "شناسه الگوی ورود"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:45
+msgid "نام متغیر کد ورود"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:45
+msgid "شماره مدیر"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:45
+msgid "الگوی مدیر برای سفارش در حال انجام"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:46
+msgid "الگوی رهگیری • order و tracking"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:48
+msgid "الگوی مشتری • "
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:49
+msgid "الگوی مدیر • "
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:68
+msgid "تنظیمات ذخیره شد."
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:70
+msgid "فراز اس‌ام‌اس سرمین"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:70
+msgid "کلید و خط خدماتی را وارد کنید. برای غیرفعال کردن هر رویداد، شناسه آن را خالی بگذارید."
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:71
+msgid "الگوی ورود فقط متغیر کد دارد. برای الگوهای سفارش فقط متغیر order با مقدار شماره سفارش تعریف کنید. متن هر وضعیت را در پنل فراز بنویسید."
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:72
+msgid "وضعیت کلید"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:72
+msgid "ثبت شده"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:72
+msgid "ثبت نشده"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:79
+msgid " ساخت حساب مشتری پس از تأیید شماره جدید"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:80
+msgid " پاک کردن کلید ذخیره‌شده"
+msgstr ""
+
+#: sermin-faraz/sermin-faraz.php:81
+msgid "ذخیره تنظیمات"
+msgstr ""
+
+#: sermin-iran/manager.php:4 sermin-iran/manager.php:46
+msgid "مدیریت سرمین"
+msgstr ""
+
+#: sermin-iran/manager.php:4
+msgid "سرمین"
+msgstr ""
+
+#: sermin-iran/manager.php:16
+msgid "پنل سرمین"
+msgstr ""
+
+#: sermin-iran/manager.php:33
+msgid "وضعیت سفارش"
+msgstr ""
+
+#: sermin-iran/manager.php:39 sermin-iran/orders.php:53
+msgid "تعداد"
+msgstr ""
+
+#: sermin-iran/manager.php:40
+msgid "ذخیره"
+msgstr ""
+
+#: sermin-iran/manager.php:47
+msgid "ذخیره شد"
+msgstr ""
+
+#: sermin-iran/manager.php:47
+msgid "تغییر ثبت نشد. وضعیت تازه را بررسی کنید."
+msgstr ""
+
+#: sermin-iran/manager.php:67
+msgid "فروش پرداخت‌شده پس از کسر بازپرداخت‌ها • تهران"
+msgstr ""
+
+#: sermin-iran/manager.php:68
+msgid "%d پرداخت"
+msgstr ""
+
+#: sermin-iran/manager.php:69
+msgid "تاریخ میلادی گزارش"
+msgstr ""
+
+#: sermin-iran/manager.php:69
+msgid "مشاهده روز"
+msgstr ""
+
+#: sermin-iran/manager.php:70
+msgid "سفارش‌ها"
+msgstr ""
+
+#: sermin-iran/orders.php:6
+msgid "کد رهگیری مرسوله"
+msgstr ""
+
+#: sermin-iran/orders.php:7
+msgid "پیوند پیگیری شرکت حمل"
+msgstr ""
+
+#: sermin-iran/orders.php:24
+msgid "رهگیری مرسوله"
+msgstr ""
+
+#: sermin-iran/orders.php:25
+msgid "پیگیری"
+msgstr ""
+
+#: sermin-iran/orders.php:33
+msgid "چاپ فاکتور"
+msgstr ""
+
+#: sermin-iran/orders.php:36
+msgid "فاکتور"
+msgstr ""
+
+#: sermin-iran/orders.php:49
+msgid "چاپ"
+msgstr ""
+
+#: sermin-iran/orders.php:50
+msgid "فاکتور سفارش %s"
+msgstr ""
+
+#: sermin-iran/orders.php:53
+msgid "مبلغ"
+msgstr ""
+
+#: sermin-iran/payments.php:28
+msgid "مبلغ سفارش خارج از محدوده این روش پرداخت است."
+msgstr ""
+
+#: sermin-iran/shipping.php:9
+msgid "ارسال سرمین"
+msgstr ""
+
+#: sermin-iran/shipping.php:12
+msgid "عنوان روش"
+msgstr ""
+
+#: sermin-iran/shipping.php:13
+msgid "روش"
+msgstr ""
+
+#: sermin-iran/shipping.php:14
+msgid "هزینه به واحد فروشگاه"
+msgstr ""
+
+#: sermin-iran/shipping.php:14
+msgid "خالی یعنی غیرفعال"
+msgstr ""
+
+#: sermin-iran/shipping.php:15
+msgid "حداقل خرید برای ارسال رایگان پس از تخفیف، صفر برای لغو"
+msgstr ""
+
+#: sermin-iran/shipping.php:16
+msgid "استان پیک"
+msgstr ""
+
+#: sermin-iran/shipping.php:17
+msgid "شهرهای پیک با ویرگول"
+msgstr ""
+
+#: sermin-iran/shipping.php:23
+msgid "پست پیشتاز"
+msgstr ""
+
+#: sermin-iran/shipping.php:23
+msgid "تیپاکس"
+msgstr ""
+
+#: sermin-iran/shipping.php:23
+msgid "پیک شهری"
+msgstr ""

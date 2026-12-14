@@ -1,0 +1,6 @@
+cities.json is a transformed list of city names from Persian WooCommerce Shipping
+4.4.9 (MahdiY and contributors), data/state_city.php, mapped to WooCommerce IR
+state codes. The list supplies suggestions, not official postal validation.
+https://wordpress.org/plugins/persian-woocommerce-shipping/
+https://plugins.svn.wordpress.org/persian-woocommerce-shipping/tags/4.4.9/data/state_city.php
+GPL v3 or later https://www.gnu.org/licenses/gpl-3.0.html
