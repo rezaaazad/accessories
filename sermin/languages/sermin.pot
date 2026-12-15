@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Sermin 2.0.0\n"
+"Project-Id-Version: Sermin 2.1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 #: sermin/functions.php:9
@@ -15,7 +15,7 @@ msgstr ""
 msgid "در حال دریافت…"
 msgstr ""
 
-#: sermin/functions.php:28
+#: sermin/functions.php:28 sermin/inc/collections-settings.php:113
 msgid "حذف"
 msgstr ""
 
@@ -39,7 +39,7 @@ msgstr ""
 msgid "موجود"
 msgstr ""
 
-#: sermin/functions.php:34 sermin-iran/manager.php:87
+#: sermin/functions.php:34 sermin/inc/collections.php:212 sermin-iran/manager.php:87
 msgid "ناموجود"
 msgstr ""
 
@@ -77,6 +77,298 @@ msgstr ""
 
 #: sermin/header.php:28 sermin/inc/settings.php:43
 msgid "منوی اصلی"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:7
+msgid "محصولات خانه • %s"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:8
+msgid "نمایش"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:8
+msgid "گرید"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:8 sermin/inc/collections-settings.php:113
+msgid "کاروسل"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:9
+msgid "دسکتاپ"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:9
+msgid "تبلت"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:9
+msgid "موبایل"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:10
+msgid "تعداد محصول"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:10
+msgid "ستون یا آیتم نمایان"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:11
+msgid "ارث از تنظیمات عمومی"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:16 sermin/inc/collections.php:256
+msgid "تخفیفات ویژه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:17
+msgid "سبک"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:17
+msgid "خودکار"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:17
+msgid "کلاسیک"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:17
+msgid "ویژه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:18
+msgid "زمینه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:19
+msgid "عنوان و متن"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:20
+msgid "کارت محصول"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:21
+msgid "زمینه درصد"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:22
+msgid "پایان به وقت سایت، میلادی YYYY-MM-DD HH:MM • خالی برای حذف"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:26
+msgid "اسلاید %d • تصویر دسکتاپ برای فعال‌سازی"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:27
+msgid "عکس دسکتاپ"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:28
+msgid "عکس موبایل"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:29 sermin/inc/collections-settings.php:109
+msgid "عنوان"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:30
+msgid "متن"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:31
+msgid "دکمه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:32
+msgid "لینک"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:56
+msgid "دسته"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:56
+msgid "برچسب"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:56
+msgid "تخفیف‌دار"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:57
+msgid "پرفروش"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:57 sermin/inc/settings.php:163
+msgid "تازه‌ها"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:57
+msgid "منتخب"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:57
+msgid "شناسه دستی"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:60
+msgid "مطابق منبع"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:60
+msgid "جدیدترین"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:60
+msgid "قدیمی‌ترین"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:61
+msgid "ارزان‌ترین"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:61
+msgid "گران‌ترین"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:61
+msgid "بیشترین فروش"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:61
+msgid "نام"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:88
+msgid "تاریخ و ساعت میلادی معتبر وارد کنید."
+msgstr ""
+
+#: sermin/inc/collections-settings.php:92
+msgid "کاروسل‌های سفارشی"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:96
+msgid "ترتیب عددی بین همه بخش‌ها اعمال می‌شود. فلش‌ها جای دو کاروسل را عوض می‌کنند."
+msgstr ""
+
+#: sermin/inc/collections-settings.php:96
+msgid "افزودن کاروسل"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:105
+msgid "انتخاب کنید"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:109
+msgid "زیرعنوان"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:109
+msgid "منبع"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:110
+msgid "دسته یا برچسب"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:110
+msgid "شناسه محصولات با ویرگول"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:110 sermin-iran/manager.php:39 sermin-iran/orders.php:53
+msgid "تعداد"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:111
+msgid "چینش"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:111
+msgid "لینک مشاهده همه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:111
+msgid "ترتیب صفحه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:112
+msgid "پس‌زمینه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:112
+msgid "پخش خودکار"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:112
+msgid "فاصله به ثانیه"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:113
+msgid "بالا"
+msgstr ""
+
+#: sermin/inc/collections-settings.php:113
+msgid "پایین"
+msgstr ""
+
+#: sermin/inc/collections.php:167
+msgid "قبلی"
+msgstr ""
+
+#: sermin/inc/collections.php:168
+msgid "صفحه"
+msgstr ""
+
+#: sermin/inc/collections.php:169
+msgid "بعدی"
+msgstr ""
+
+#: sermin/inc/collections.php:170
+msgid "توقف پخش"
+msgstr ""
+
+#: sermin/inc/collections.php:170
+msgid "شروع پخش"
+msgstr ""
+
+#: sermin/inc/collections.php:175
+msgid "بنرهای فروشگاه"
+msgstr ""
+
+#: sermin/inc/collections.php:207
+msgid "تا %d٪"
+msgstr ""
+
+#: sermin/inc/collections.php:207
+msgid "%d٪"
+msgstr ""
+
+#: sermin/inc/collections.php:256 sermin/inc/settings.php:163
+msgid "تخفیف‌ها"
+msgstr ""
+
+#: sermin/inc/collections.php:259
+msgid "محصولات"
+msgstr ""
+
+#: sermin/inc/collections.php:260
+msgid "مشاهده همه"
+msgstr ""
+
+#: sermin/inc/collections.php:265
+msgid "زمان پیشنهاد به پایان رسید"
+msgstr ""
+
+#: sermin/inc/collections.php:266
+msgid "پایان پیشنهاد"
+msgstr ""
+
+#: sermin/inc/collections.php:278
+msgid "مشاهده محصول"
 msgstr ""
 
 #: sermin/inc/experience.php:11
@@ -339,7 +631,7 @@ msgstr ""
 msgid "عنوان دسته‌ها"
 msgstr ""
 
-#: sermin/inc/settings.php:42 sermin/inc/settings.php:162
+#: sermin/inc/settings.php:42 sermin/inc/settings.php:163
 msgid "دسته‌بندی‌ها"
 msgstr ""
 
@@ -495,7 +787,7 @@ msgstr ""
 msgid "عکس پس‌زمینه پنل مشتری"
 msgstr ""
 
-#: sermin/inc/settings.php:75 sermin/inc/settings.php:162
+#: sermin/inc/settings.php:75 sermin/inc/settings.php:163
 msgid "بنر اصلی"
 msgstr ""
 
@@ -727,7 +1019,7 @@ msgstr ""
 msgid "عنوان فروشگاه"
 msgstr ""
 
-#: sermin/inc/settings.php:113 sermin/inc/settings.php:170
+#: sermin/inc/settings.php:113 sermin/inc/settings.php:171
 msgid "فروشگاه سرمین"
 msgstr ""
 
@@ -907,27 +1199,19 @@ msgstr ""
 msgid "لینک %s (خودکار با نام دسته)"
 msgstr ""
 
-#: sermin/inc/settings.php:162
-msgid "تازه‌ها"
-msgstr ""
-
-#: sermin/inc/settings.php:162
+#: sermin/inc/settings.php:163
 msgid "بنر دوم"
 msgstr ""
 
-#: sermin/inc/settings.php:162
+#: sermin/inc/settings.php:163
 msgid "منتخب سرمین"
 msgstr ""
 
-#: sermin/inc/settings.php:162
-msgid "تخفیف‌ها"
-msgstr ""
-
-#: sermin/inc/settings.php:162
+#: sermin/inc/settings.php:163
 msgid "پرفروش‌ها"
 msgstr ""
 
-#: sermin/inc/settings.php:162
+#: sermin/inc/settings.php:163
 msgid "محتوای برگه نخست"
 msgstr ""
 
@@ -1241,10 +1525,6 @@ msgstr ""
 
 #: sermin-iran/manager.php:33
 msgid "وضعیت سفارش"
-msgstr ""
-
-#: sermin-iran/manager.php:39 sermin-iran/orders.php:53
-msgid "تعداد"
 msgstr ""
 
 #: sermin-iran/manager.php:40

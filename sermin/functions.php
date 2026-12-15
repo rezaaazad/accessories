@@ -69,7 +69,7 @@ function sermin_categories($text=false){
     if (!$text) echo '<div class="s-cats d-'.esc_attr(sermin('cat_shape')).' m-'.esc_attr(sermin('mobile_shape')).'">';
     foreach ($items as [$label,$image,$href]) {
         echo '<a href="'.esc_url($href).'">';
-        if (!$text) echo '<img src="'.esc_url($image).'" alt="">';
+        if (!$text) echo '<img width="640" height="360" decoding="async" loading="lazy" fetchpriority="low" src="'.esc_url($image).'" alt="">';
         echo esc_html($label).'</a>';
     }
     if (!$text) echo '</div>';
@@ -94,3 +94,5 @@ function sermin_drawer($id,$title){
 require_once __DIR__.'/inc/journal.php';
 require_once __DIR__.'/inc/retail.php';
 require_once __DIR__.'/inc/integration.php';
+require_once __DIR__.'/inc/collections-settings.php';
+require_once __DIR__.'/inc/collections.php';

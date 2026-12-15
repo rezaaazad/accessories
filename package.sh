@@ -15,3 +15,5 @@ for slug in sermin sermin-faraz sermin-iran sermin-feed; do
   unzip -tq "$tmp/$slug.zip"
   mv "$tmp/$slug.zip" dist/
 done
+version=$(awk '/^Version: / {print $2;exit}' sermin/style.css)
+cp "dist/sermin.zip" "dist/sermin-$version.zip"

@@ -1,0 +1,30 @@
+.sr-rail{min-width:0;--visible:1}
+.sr-banner{margin-inline:-3.19%}
+.sr-rail .sr-track,.sermin .sr-rail .woocommerce ul.products{
+ display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% + var(--sr-gap,0px)) / var(--visible) - var(--sr-gap,0px));
+ overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth
+}
+.sermin .sr-rail .woocommerce ul.products{--sr-gap:var(--s-gap);column-gap:var(--sr-gap)}
+.sr-rail :is(.sr-track,ul.products)::-webkit-scrollbar{display:none}
+.sr-rail :is(.sr-track,ul.products)>*{scroll-snap-align:start}
+.sr-banner .s-hero{margin:0;width:100%;min-width:0}
+.sermin .sr-banner .s-hero h2{color:inherit;font-size:clamp(32px,4.7vw,72px);line-height:1.35;font-weight:500;margin:0 0 .45em}
+.sr-nav,.sr-dots{display:flex;align-items:center;justify-content:center;gap:6px}
+.sr-nav{min-height:50px;color:var(--s-wine);direction:inherit}
+.sr-sale .sr-nav{color:inherit}
+.sr-nav:has(.sr-dots:empty) {visibility:hidden}
+.sr-rail .sr-nav button{color:inherit;background:transparent;display:grid;place-items:center;min-width:36px;height:36px;border:1px solid currentColor;border-radius:50%;font:24px/1 sans-serif;cursor:pointer;padding:0}
+.sr-nav button:disabled{opacity:.42;cursor:default}
+.sr-rail .sr-nav [data-play]{font-size:14px}
+.sr-rail .sr-dots{max-width:45%;overflow:hidden;gap:0;justify-content:flex-start}
+.sr-rail .sr-dots button{border:0;min-width:24px;height:36px}
+.sr-dots button:before{content:'';width:6px;height:6px;border-radius:8px;background:currentColor;opacity:.38}
+.sr-dots [aria-current=true]:before{opacity:1;width:17px}
+.sr-rail :focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+@media(max-width:760px){
+ .sermin .sr-rail .woocommerce ul.products{--sr-gap:10px}
+ .sermin .sr-banner .s-hero h2{font-size:clamp(26px,8vw,40px)}
+}
+@media(prefers-reduced-motion:reduce){.sr-rail .sr-track,.sermin .sr-rail .woocommerce ul.products{scroll-behavior:auto}}
+.sr-nav [data-play]:before{content:'';width:4px;height:12px;border-inline:3px solid;box-sizing:content-box}
+.sr-nav [data-play][aria-pressed=false]:before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;transform:translateX(4px)}

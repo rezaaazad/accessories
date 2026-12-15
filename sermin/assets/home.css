@@ -1,0 +1,28 @@
+.sermin .sr-products .woocommerce ul.products{grid-template-columns:repeat(var(--visible),minmax(0,1fr));column-gap:var(--s-gap);clear:both}
+.sr-products li{min-width:0;overflow-wrap:anywhere}
+.sermin .sr-products ul.products li.product a img{height:auto;display:block}
+.sr-unavailable{display:block;color:var(--s-wine);font-weight:bold}
+.sr-all{float:inline-end;margin-block:1em;font-size:.94em}
+.sr-custom,.sr-sale{padding:clamp(12px,2.4vw,36px);border:0;border-radius:16px;display:flow-root}
+.sermin .sr-sale{background:var(--sale-bg);color:var(--sale-text)}
+.sermin .sr-sale>h2,.sr-sale .sr-nav button{color:inherit}
+.sermin .sr-sale .woocommerce ul.products li.product{isolation:isolate;border-radius:14px;overflow:hidden;padding:0 0 14px;background:var(--sale-card);color:var(--s-ink)}
+.sermin .sr-sale ul.products li.product .woocommerce-loop-product__title{padding-inline:6px}
+.sermin .sr-sale .woocommerce span.onsale{background:var(--sale-badge);color:var(--sale-text);border-radius:24px;padding-inline:10px}
+.sr-clock{margin-block:0 1em;font-size:.92em;display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.sr-clock b{min-width:12ch;text-align:center;padding:.3em .6em;border:1px solid;border-radius:8px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.sermin .sr-products .woocommerce ul.products{column-gap:10px}.sr-products .button{font-size:.85em;padding:.6em}}
+.sermin .sr-modern ul.products li.product .price{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .55em;padding-inline:4px}
+.sermin .sr-modern ul.products li.product .price del{font-size:.84em;opacity:.8}
+.sermin .sr-modern ul.products li.product .price ins{text-decoration:none}
+.sermin .sr-modern ul.products li.product .button{max-width:96%;font-size:.9em;padding:.6em 1em;line-height:1.8}
+.sermin .sr-sale ul.products li.product .button{border-radius:8px;max-width:90%}
+.sr-products li.product .onsale{position:absolute;z-index:1}
+.sr-products li.product a.button{margin-top:.7em}
+.sr-modern li.product .price bdi{white-space:nowrap}
+.sermin .sr-products .button.loading{opacity:.6;pointer-events:none}
+.sr-products .added_to_cart{display:block}
+.sr-products .star-rating{position:relative;width:5.5em;direction:ltr;overflow:hidden;font-size:1em;line-height:1;height:1em}
+.sr-products .star-rating:before,.sr-products .star-rating span:before{content:'★★★★★';display:block;position:absolute;inset:0 auto auto 0;letter-spacing:.1em;color:var(--s-line)}
+.sr-products .star-rating span{position:absolute;inset:0 auto auto 0;overflow:hidden;padding-top:1em}
+.sr-products .star-rating span:before{color:var(--s-wine)}

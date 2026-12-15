@@ -156,6 +156,7 @@ function sermin_fields() {
         $fields[__('دسته‌ها','sermin')]["img$n"]=[sprintf(__('عکس %s','sermin'),$n),'','image'];
         $fields[__('دسته‌ها','sermin')]["url$n"]=[sprintf(__('لینک %s (خودکار با نام دسته)','sermin'),$n),'','url'];
     }
+    sermin_collection_fields($fields);
     return $fields;
 }
 function sermin_sections() {
